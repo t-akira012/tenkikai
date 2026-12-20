@@ -9892,7 +9892,7 @@ fvar(9)=fvar(5)*fvar(8)*(1-fvar(3)*fvar(3))
 [state ]
 type=posset
 trigger1=1
-x=fvar(1)+fvar(2)*fvar(4)*fvar(4)*(3-2*fvar(4))
+x=fvar(1)+fvar(2)*fvar(4)
 y=fvar(9)
 
 [state ]
