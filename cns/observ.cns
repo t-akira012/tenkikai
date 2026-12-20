@@ -184,7 +184,7 @@ trigger1=projhittime(512000)=[0,1]
 trigger1=!var(22)
 trigger2=projhittime(512001)=[0,1]
 trigger2=!var(21)
-time=6
+time=ifelse((projhittime(512000)=[0,1])&&!var(22),12,6)
 freq=90
 ampl=-3
 ignorehitpause=1
