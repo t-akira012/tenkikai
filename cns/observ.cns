@@ -174,6 +174,21 @@ text="time: %d\npos y: %f"
 params=time,pos y
 ignorehitpause=1
 
+;; 突進と重力球のProjectileが命中した瞬間の振動。
+
+[state ]
+type=envshake
+triggerall=!ishelper
+triggerall=roundstate=[2,3]
+trigger1=projhittime(512000)=[0,1]
+trigger1=!var(22)
+trigger2=projhittime(512001)=[0,1]
+trigger2=!var(21)
+time=6
+freq=90
+ampl=-3
+ignorehitpause=1
+
 ;; 重力球のProjectileが命中した瞬間に白く光らせる。
 
 [state ]
@@ -200,6 +215,12 @@ ignorehitpause=1
 type=varset
 trigger1=!ishelper
 var(21)=(projhittime(512001)=[0,1])
+ignorehitpause=1
+
+[state ]
+type=varset
+trigger1=!ishelper
+var(22)=(projhittime(512000)=[0,1])
 ignorehitpause=1
 
 ;; 地面隣接浮遊時の足元波紋

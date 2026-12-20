@@ -9430,15 +9430,6 @@ ctrl=0
 anim=301
 velset=0,0
 
-;; 着弾した光弾から渡された位置で、柱が出る瞬間に画面を揺らす。
-
-[state ]
-type=envshake
-trigger1=1
-time=6
-freq=90
-ampl=-3
-
 [state ]
 type=varset
 trigger1=1
@@ -9463,6 +9454,13 @@ velset=0,0
 type=posset
 trigger1=1
 y=0
+
+[state ]
+type=envshake
+trigger1=1
+time=6
+freq=90
+ampl=-3
 
 ;; 加速・半幅までの縮小時間、光球寿命、素材と表示順
 
