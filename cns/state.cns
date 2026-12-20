@@ -2377,23 +2377,6 @@ ctrl=0
 velset=0,0
 
 [state ]
-type=helper
-triggerall=roundstate=2
-triggerall=time<480
-triggerall=!numhelper(511005)
-trigger1=!time
-trigger2=random<180
-name="super_falling_light_ball"
-id=511005
-stateno=511005
-helpertype=normal
-postype=p1
-pos=(12+floor(random*297/1000.0)-screenpos x)*facing,-8-screenpos y
-facing=1
-keyctrl=0
-ownpal=1
-
-[state ]
 type=changestate
 trigger1=time>=480
 trigger2=roundstate!=2
