@@ -9152,6 +9152,7 @@ physics=N
 ctrl=0
 anim=506000
 velset=0,0
+sprpriority=0
 
 [state ]
 type=varset
@@ -9192,6 +9193,16 @@ var(5)=11
 type=varset
 trigger1=1
 fvar(0)=0.28
+
+[state ]
+type=varset
+trigger1=1
+var(7)=511007
+
+[state ]
+type=varset
+trigger1=1
+fvar(20)=1.12
 
 [state ]
 type=varset
@@ -9340,6 +9351,11 @@ sysvar(2)=0
 type=varset
 trigger1=1
 sysvar(3)=var(10)+var(0)-1
+
+[state ]
+type=varset
+trigger1=1
+var(59)=sysvar(3)+1
 
 [state ]
 type=varset
@@ -10857,6 +10873,24 @@ trans=addalpha
 alpha=var(1),var(2)
 
 [state ]
+type=explod
+trigger1=var(7)>0
+trigger1=!sysvar(2)
+anim=anim
+id=var(7)
+postype=p1
+pos=0,0
+facing=1
+bindtime=-1
+removetime=var(59)
+scale=fvar(0)*fvar(20),fvar(0)*fvar(20)
+sprpriority=-1
+ownpal=1
+trans=sub
+pausemovetime=99990000000
+supermovetime=99990000000
+
+[state ]
 type=changestate
 trigger1=var(20)>0
 value=511945
@@ -11357,8 +11391,9 @@ ctrl=0
 [state ]
 type=removeexplod
 triggerall=(sysvar(1)&2)!=0
+triggerall=var(7)>0
 trigger1=(sysvar(0)&64)!=0
-trigger1=var(7)>0
+trigger2=(sysvar(0)&16384)!=0
 id=var(7)
 
 [state ]
