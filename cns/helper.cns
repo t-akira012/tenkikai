@@ -8172,7 +8172,7 @@ type=varset
 trigger1=1
 var(4)=505000
 
-;; 背面の柱・楕円、背面の衝撃波、前面の衝撃波、前面の柱・楕円、光球の順に描く
+;; 背面の柱・楕円、背面の衝撃波、前面の柱、前面の衝撃波、前面の楕円、光球の順に描く
 
 [state ]
 type=varset
@@ -9120,7 +9120,7 @@ var(0)=parent,var(4)
 [state ]
 type=varset
 trigger1=1
-var(1)=parent,var(6)
+var(1)=1
 
 [state ]
 type=varset
