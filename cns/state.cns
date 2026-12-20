@@ -2292,7 +2292,7 @@ movetype=I
 physics=N
 ctrl=0
 
-;; 画面に固定したアイキャッチと同時に標準暗転付きの停止を開始する。
+;; 画面幅に収めたアイキャッチの上へ、背景暗転Helperが白フラッシュを重ねる。
 
 [state ]
 type=explod
@@ -2303,22 +2303,36 @@ id=30000
 postype=left
 pos=160,120
 facing=1
-bindtime=60
-removetime=60
-supermovetime=60
-scale=320.0/1614,240.0/974
-ontop=1
+bindtime=90
+removetime=90
+supermovetime=90
+scale=320.0/1614,320.0/1614
+sprpriority=32766
 ownpal=1
+
+[state ]
+type=helper
+trigger1=!time
+persistent=0
+name="super_cut_in_background"
+id=504050
+stateno=504050
+helpertype=normal
+postype=p1
+facing=1
+keyctrl=0
+ownpal=1
+supermovetime=90
 
 [state ]
 type=superpause
 trigger1=!time
 persistent=0
-time=60
+time=90
 movetime=0
 anim=-1
 sound=-1
-darken=1
+darken=0
 p2defmul=1
 unhittable=0
 

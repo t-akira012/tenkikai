@@ -5797,6 +5797,91 @@ type=selfstate
 trigger1=1
 value=504990
 
+[statedef 504050]
+type=a
+movetype=I
+physics=N
+ctrl=0
+anim=505000
+velset=0,0
+
+;; 超必殺技の停止時間に合わせ、白フラッシュから黒背景へ移行する。
+
+[state ]
+type=varset
+trigger1=1
+var(1)=90
+
+[state ]
+type=varset
+trigger1=1
+var(2)=30
+
+[state ]
+type=varset
+trigger1=1
+var(3)=var(1)-var(2)
+
+[state ]
+type=varset
+trigger1=1
+var(5)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(6)=256
+
+[state ]
+type=varset
+trigger1=1
+var(7)=256
+
+[state ]
+type=varset
+trigger1=1
+var(8)=256
+
+[state ]
+type=varset
+trigger1=1
+var(9)=64
+
+[state ]
+type=varset
+trigger1=1
+var(10)=64
+
+[state ]
+type=varset
+trigger1=1
+var(11)=64
+
+[state ]
+type=varset
+trigger1=1
+var(24)=256
+
+[state ]
+type=varset
+trigger1=1
+var(25)=256
+
+[state ]
+type=varset
+trigger1=1
+var(28)=1
+
+[state ]
+type=varset
+trigger1=1
+var(31)=var(2)
+
+[state ]
+type=selfstate
+trigger1=1
+value=504990
+
 [statedef 504990]
 type=a
 movetype=I
@@ -5850,6 +5935,11 @@ sysvar(1)=sysvar(1)|2
 
 [state ]
 type=varset
+trigger1=1
+var(30)=(root,numhelper(504050))-ishelper(504050)
+
+[state ]
+type=varadd
 trigger1=var(29)>0
 var(30)=(root,numhelper(504010))+(root,numhelper(504020))+(root,numhelper(504030))
 
@@ -5891,24 +5981,46 @@ invertall=var(27)
 [state ]
 type=posadd
 trigger1=ishelper(504020)
+trigger2=var(31)>0
 x=(160-screenpos x)*facing
 y=120-screenpos y
 
 [state ]
 type=angledraw
 trigger1=ishelper(504020)
+trigger2=var(31)>0
 value=0
 scale=40,40
 
 [state ]
 type=sprpriority
 trigger1=ishelper(504020)
+trigger2=var(31)>0
 value=32767
 
 [state ]
 type=trans
 trigger1=ishelper(504020)
 trans=default
+
+;; 白Spriteの不透明度を0からピークまで上げ、同じ曲線で0へ戻す。
+
+[state ]
+type=varset
+trigger1=var(31)>0
+var(32)=0
+
+[state ]
+type=varset
+trigger1=var(31)>0
+trigger1=sysvar(2)<var(31)
+var(32)=floor(128*(1-cos(2*pi*sysvar(2)/var(31)))+0.5)
+
+[state ]
+type=trans
+trigger1=var(31)>0
+trans=addalpha
+alpha=var(32),256-var(32)
 
 [state ]
 type=playerpush
@@ -5924,10 +6036,11 @@ time=1
 [state ]
 type=assertspecial
 trigger1=!ishelper(504020)
-trigger2=sysvar(2)<2
-trigger3=sysvar(2)>=10
-trigger4=sysvar(2)=5
-trigger5=(sysvar(2)>6)&&((sysvar(2)-6)%3!=0)
+trigger1=var(31)=0
+trigger2=ishelper(504020)
+trigger2=(sysvar(2)<2)||(sysvar(2)=5)||(sysvar(2)=7)||(sysvar(2)=8)||(sysvar(2)>=10)
+trigger3=var(31)>0
+trigger3=var(32)=0
 flag=invisible
 
 [state ]

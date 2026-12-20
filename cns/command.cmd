@@ -52,7 +52,7 @@ time=30
 
 [Command]
 name="super_cut_in"
-command=D,D,D,D,x
+command=D,D,s
 time=30
 
 [Command]
