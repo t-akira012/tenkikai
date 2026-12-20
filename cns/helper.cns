@@ -8130,66 +8130,6 @@ type=changestate
 trigger1=1
 value=599120
 
-;; 光柱の連続配置。生成時の本体位置と向きを基準にする
-
-[statedef 511003]
-type=a
-movetype=I
-physics=N
-ctrl=0
-anim=-1
-velset=0,0
-
-[state ]
-type=posset
-trigger1=1
-y=0
-
-[state ]
-type=varset
-trigger1=1
-var(0)=60
-
-[state ]
-type=varset
-trigger1=1
-var(1)=60
-
-[state ]
-type=varset
-trigger1=1
-var(2)=12
-
-[state ]
-type=varset
-trigger1=1
-sysvar(0)=8192
-
-[state ]
-type=varset
-trigger1=1
-sysvar(1)=1
-
-[state ]
-type=varset
-trigger1=1
-sysvar(2)=0
-
-[state ]
-type=varset
-trigger1=1
-sysvar(3)=-1
-
-[state ]
-type=varset
-trigger1=1
-sysvar(4)=0
-
-[state ]
-type=changestate
-trigger1=1
-value=599000
-
 ;; 光柱：技が指定したXを生成位置とし、原点を地面へ置く
 
 [statedef 511000]
@@ -9346,66 +9286,6 @@ type=changestate
 trigger1=1
 value=599900
 
-[statedef 511930]
-type=a
-movetype=I
-physics=N
-ctrl=0
-
-[state ]
-type=playerpush
-trigger1=1
-value=0
-
-[state ]
-type=nothitby
-trigger1=1
-value=sca
-time=1
-
-[state ]
-type=assertspecial
-trigger1=1
-flag=invisible
-flag2=noshadow
-
-[state ]
-type=varset
-trigger1=(sysvar(2)%var(2))=0
-trigger1=frontedgedist<var(0)
-sysvar(1)=sysvar(1)|2
-
-[state ]
-type=helper
-trigger1=roundstate=2
-trigger1=(sysvar(1)&2)=0
-trigger1=(sysvar(2)%var(2))=0
-trigger1=backedgedist>=-var(0)
-name="light_pillar"
-id=511000
-stateno=511000
-helpertype=normal
-pos=var(0),0
-postype=p1
-facing=1
-keyctrl=0
-ownpal=1
-size.xscale=1
-size.yscale=1
-pausemovetime=99990000000
-supermovetime=99990000000
-
-[state ]
-type=varadd
-trigger1=(sysvar(1)&2)=0
-trigger1=(sysvar(2)%var(2))=0
-var(0)=var(1)
-
-[state ]
-type=changestate
-trigger1=1
-value=599900
-
 ;; 非常駐Helper共通実行基盤
 
 [statedef 599000]
@@ -9614,11 +9494,6 @@ value=511900
 type=changestate
 trigger1=(sysvar(0)&4096)!=0
 value=511920
-
-[state ]
-type=changestate
-trigger1=(sysvar(0)&8192)!=0
-value=511930
 
 [state ]
 type=changestate
