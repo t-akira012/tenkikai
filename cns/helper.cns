@@ -8306,12 +8306,12 @@ var(56)=5
 [state ]
 type=varset
 trigger1=1
-fvar(31)=1.5
+fvar(31)=1.875
 
 [state ]
 type=varset
 trigger1=1
-fvar(37)=7
+fvar(37)=5
 
 ;; 根元の底辺を覆う光球の発出範囲、速度、寿命と描画順
 
