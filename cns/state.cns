@@ -1179,8 +1179,10 @@ value=181
 
 [statedef 181]
 type=s
+movetype=I
+physics=N
 ctrl=0
-anim=181
+anim=0
 velset=0,0
 
 [state ]
@@ -1188,6 +1190,27 @@ type=nothitby
 trigger1=1
 value=SCA
 time=1
+
+[state ]
+type=varset
+trigger1=1
+var(11)=var(0)+2
+
+[state ]
+type=varset
+trigger1=1
+var(12)=var(0)+2
+
+[state ]
+type=assertspecial
+trigger1=time<8
+flag=roundnotover
+
+[state ]
+type=changeanim
+trigger1=time>=8
+trigger1=anim!=301
+value=301
 
 ;-------------------------------------------------
 
