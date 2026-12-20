@@ -8708,6 +8708,53 @@ type=varset
 trigger1=1
 var(12)=parent,id
 
+;; 明光弾と同じ加算残像
+
+[state ]
+type=varset
+trigger1=1
+var(13)=8
+
+[state ]
+type=varset
+trigger1=1
+var(14)=2
+
+[state ]
+type=varset
+trigger1=1
+var(15)=128
+
+[state ]
+type=varset
+trigger1=1
+var(16)=96
+
+[state ]
+type=varset
+trigger1=1
+var(17)=128
+
+[state ]
+type=varset
+trigger1=1
+var(18)=192
+
+[state ]
+type=varset
+trigger1=1
+fvar(17)=0.25
+
+[state ]
+type=varset
+trigger1=1
+fvar(18)=0.30
+
+[state ]
+type=varset
+trigger1=1
+fvar(19)=0.45
+
 [state ]
 type=varset
 trigger1=1
@@ -10218,6 +10265,21 @@ trigger1=sysvar(2)>=var(10)
 trigger1=fvar(14)<=0
 x=fvar(13)
 y=fvar(14)
+
+[state ]
+type=afterimage
+trigger1=sysvar(2)=var(10)
+time=var(0)
+length=var(13)
+timegap=var(14)
+framegap=var(14)
+trans=add
+palcolor=var(15)
+palinvertall=0
+palbright=0,0,0
+palcontrast=var(16),var(17),var(18)
+palpostbright=0,0,0
+palmul=fvar(17),fvar(18),fvar(19)
 
 [state ]
 type=projectile
