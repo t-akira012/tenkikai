@@ -3433,7 +3433,22 @@ var(55)=random
 [state ]
 type=varset
 trigger1=1
-var(56)=108
+var(56)=27
+
+[state ]
+type=varset
+trigger1=1
+var(57)=4
+
+[state ]
+type=varset
+trigger1=1
+var(58)=240
+
+[state ]
+type=varset
+trigger1=1
+var(59)=131
 
 [state ]
 type=varset
@@ -3609,11 +3624,132 @@ ctrl=0
 velset=0,0
 
 [state ]
+type=varset
+trigger1=sysvar(2)<var(1)
+fvar(14)=(1-cos(pi*sysvar(2)/var(1)))/2.0
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(1)
+trigger1=sysvar(2)<var(2)-var(30)
+fvar(14)=1
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(2)-var(30)
+fvar(14)=(1+cos(pi*(sysvar(2)-(var(2)-var(30)))/var(30)))/2.0
+
+[state ]
+type=varset
+trigger1=1
+fvar(32)=0
+
+[state ]
+type=varset
+trigger1=1.0*sysvar(2)/var(1)>=fvar(25)
+trigger1=1.0*sysvar(2)/var(1)<fvar(26)
+fvar(32)=(1.0*sysvar(2)/var(1)-fvar(25))/(fvar(26)-fvar(25))
+
+[state ]
+type=varset
+trigger1=1.0*sysvar(2)/var(1)>=fvar(26)
+trigger1=1.0*sysvar(2)/var(1)<fvar(29)
+fvar(32)=(fvar(29)-1.0*sysvar(2)/var(1))/(fvar(29)-fvar(26))
+
+[state ]
+type=varset
+trigger1=1
+fvar(27)=1-(1-fvar(30))*fvar(32)*fvar(32)
+
+[state ]
+type=varset
+trigger1=1
+fvar(28)=1+(fvar(31)-1)*fvar(32)*fvar(32)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(2)-var(30)
+fvar(24)=(1+cos(pi*((sysvar(2)-(var(2)-var(30)))%var(34))/(var(34)-1)))/2.0
+
+;; 床のスクリーン座標と、変形・回転を含む球体外縁の上限。
+
+[state ]
+type=varset
+trigger1=1
+fvar(18)=(root,screenpos y)-(root,pos y)
+
+[state ]
+type=varset
+trigger1=fvar(18)>var(58)
+fvar(18)=var(58)
+
+[state ]
+type=varset
+trigger1=fvar(18)<0
+fvar(18)=0
+
+[state ]
+type=varset
+trigger1=1
+fvar(32)=5+var(59)*var(22)*fvar(7)*fvar(14)*fvar(28)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(2)-var(30)
+trigger1=sysvar(2)<var(2)-var(30)+var(34)
+trigger1=fvar(32)<5+305*(fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14)
+fvar(32)=5+305*(fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14)
+
+[state ]
+type=varset
+trigger1=1
+fvar(19)=fvar(32)
+
+[state ]
+type=varset
+trigger1=fvar(19)>var(50)/2.0-1
+fvar(19)=var(50)/2.0-1
+
+[state ]
+type=varset
+trigger1=fvar(19)>fvar(18)/2.0-1
+fvar(19)=ifelse(fvar(18)>2,fvar(18)/2.0-1,0)
+
+[state ]
+type=varset
+trigger1=1
+fvar(20)=ifelse(fvar(19)>4,(fvar(19)-4)/(fvar(32)-4),0)
+
+;; 浮遊波形は、画面・床の範囲へ収める前に軌道へ加える。
+
+[state ]
+type=varset
+trigger1=1
+fvar(21)=asin(sin((sysvar(2)+1)*pi/fvar(9)))*2/pi
+
+[state ]
+type=varset
+trigger1=1
+fvar(21)=fvar(21)*(fvar(15)+fvar(16)*abs(fvar(21)))+fvar(17)*fvar(21)*(1-fvar(21)*fvar(21))**4
+
+[state ]
+type=varset
+trigger1=var(44)=1
+trigger1=root,stateno=1100
+fvar(35)=(root,screenpos x)+(root,facing)*var(42)
+
+[state ]
+type=varset
+trigger1=var(44)=1
+trigger1=root,stateno=1100
+fvar(36)=(root,screenpos y)+var(43)+fvar(8)*fvar(21)
+
+[state ]
 type=bindtoroot
 trigger1=var(44)=1
 trigger1=root,stateno=1100
 time=1
-pos=var(42),var(43)
+pos=(ifelse(fvar(35)<fvar(19),fvar(19),ifelse(fvar(35)>var(50)-fvar(19),var(50)-fvar(19),fvar(35)))-(root,screenpos x))*(root,facing),ifelse(fvar(36)<fvar(19),fvar(19),ifelse(fvar(36)>fvar(18)-fvar(19),fvar(18)-fvar(19),fvar(36)))-(root,screenpos y)
 
 ;; Rootから離れた時点の画面座標を軌道の起点にする。
 
@@ -3669,7 +3805,7 @@ postype=p1
 pos=var(35),var(36)
 bindtime=var(34)
 removetime=var(34)
-scale=fvar(22),fvar(22)
+scale=fvar(22)*fvar(20),fvar(22)*fvar(20)
 sprpriority=var(33)
 supermovetime=99990000000
 pausemovetime=99990000000
@@ -3722,55 +3858,12 @@ time=1
 mul=var(19),var(20),var(21)
 
 [state ]
-type=varset
-trigger1=sysvar(2)<var(1)
-fvar(14)=(1-cos(pi*sysvar(2)/var(1)))/2.0
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(1)
-trigger1=sysvar(2)<var(2)-var(30)
-fvar(14)=1
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(2)-var(30)
-fvar(14)=(1+cos(pi*(sysvar(2)-(var(2)-var(30)))/var(30)))/2.0
-
-[state ]
-type=varset
-trigger1=1
-fvar(32)=0
-
-[state ]
-type=varset
-trigger1=1.0*sysvar(2)/var(1)>=fvar(25)
-trigger1=1.0*sysvar(2)/var(1)<fvar(26)
-fvar(32)=(1.0*sysvar(2)/var(1)-fvar(25))/(fvar(26)-fvar(25))
-
-[state ]
-type=varset
-trigger1=1.0*sysvar(2)/var(1)>=fvar(26)
-trigger1=1.0*sysvar(2)/var(1)<fvar(29)
-fvar(32)=(fvar(29)-1.0*sysvar(2)/var(1))/(fvar(29)-fvar(26))
-
-[state ]
-type=varset
-trigger1=1
-fvar(27)=1-(1-fvar(30))*fvar(32)*fvar(32)
-
-[state ]
-type=varset
-trigger1=1
-fvar(28)=1+(fvar(31)-1)*fvar(32)*fvar(32)
-
-[state ]
 type=modifyexplod
 trigger1=1
 id=501010
 facing=ifelse(random%2,1,-1)
 vfacing=ifelse(random%2,1,-1)
-scale=(fvar(3)+sin(sysvar(2)%var(27))*fvar(4))*fvar(14)*fvar(27),(fvar(3)+sin(sysvar(2)%var(27))*fvar(4))*fvar(14)*fvar(28)
+scale=((fvar(3)+sin(sysvar(2)%var(27))*fvar(4))*fvar(14)*fvar(27))*fvar(20),((fvar(3)+sin(sysvar(2)%var(27))*fvar(4))*fvar(14)*fvar(28))*fvar(20)
 
 [state ]
 type=modifyexplod
@@ -3780,24 +3873,19 @@ facing=ifelse(random%2,1,-1)
 vfacing=ifelse(random%2,1,-1)
 trans=addalpha
 alpha=var(15),var(16)
-scale=fvar(5)*fvar(14)*fvar(27),fvar(5)*fvar(14)*fvar(28)
+scale=(fvar(5)*fvar(14)*fvar(27))*fvar(20),(fvar(5)*fvar(14)*fvar(28))*fvar(20)
 
 [state ]
 type=modifyexplod
 trigger1=1
 id=501012
-scale=fvar(6)*fvar(14)*fvar(27),fvar(6)*fvar(14)*fvar(28)
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(2)-var(30)
-fvar(24)=(1+cos(pi*((sysvar(2)-(var(2)-var(30)))%var(34))/(var(34)-1)))/2.0
+scale=(fvar(6)*fvar(14)*fvar(27))*fvar(20),(fvar(6)*fvar(14)*fvar(28))*fvar(20)
 
 [state ]
 type=modifyexplod
 trigger1=sysvar(2)>=var(2)-var(30)
 id=var(32)
-scale=(fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14),(fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14)
+scale=((fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14))*fvar(20),((fvar(23)+(fvar(22)-fvar(23))*fvar(24))*fvar(14))*fvar(20)
 
 [state ]
 type=varset
@@ -3855,32 +3943,7 @@ value=fvar(13)
 [state ]
 type=angledraw
 trigger1=1
-scale=var(4)*fvar(7)*fvar(14)*fvar(27),var(4)*fvar(7)*fvar(14)*fvar(28)
-
-[state ]
-type=varset
-trigger1=1
-fvar(18)=asin(sin(sysvar(2)*pi/fvar(9)))*2/pi
-
-[state ]
-type=varset
-trigger1=1
-fvar(19)=asin(sin((sysvar(2)+1)*pi/fvar(9)))*2/pi
-
-[state ]
-type=varset
-trigger1=1
-fvar(20)=fvar(18)*(fvar(15)+fvar(16)*abs(fvar(18)))+fvar(17)*fvar(18)*(1-fvar(18)*fvar(18))*(1-fvar(18)*fvar(18))*(1-fvar(18)*fvar(18))*(1-fvar(18)*fvar(18))
-
-[state ]
-type=varset
-trigger1=1
-fvar(21)=fvar(19)*(fvar(15)+fvar(16)*abs(fvar(19)))+fvar(17)*fvar(19)*(1-fvar(19)*fvar(19))*(1-fvar(19)*fvar(19))*(1-fvar(19)*fvar(19))*(1-fvar(19)*fvar(19))
-
-[state ]
-type=posadd
-trigger1=var(44)=1
-y=fvar(8)*(fvar(21)-fvar(20))
+scale=(var(4)*fvar(7)*fvar(14)*fvar(27))*fvar(20),(var(4)*fvar(7)*fvar(14)*fvar(28))*fvar(20)
 
 ;; 黄金比の対数螺旋と中心の移動を合成し、半コサインで解放位置からつなぐ。
 
@@ -3888,7 +3951,7 @@ y=fvar(8)*(fvar(21)-fvar(20))
 type=varset
 trigger1=var(44)=0
 trigger1=sysvar(2)<var(2)-1
-fvar(36)=1.0*(sysvar(2)+1-var(45))/(var(2)-1-var(45))
+fvar(36)=1.0*var(57)*(sysvar(2)+1-var(45))/(var(2)-1-var(45))
 
 [state ]
 type=varset
@@ -3900,7 +3963,7 @@ fvar(35)=2*pi*(var(55)/1000.0+var(46)*fvar(1)*fvar(36))
 type=varset
 trigger1=var(44)=0
 trigger1=sysvar(2)<var(2)-1
-fvar(39)=fvar(0)*(1.61803398875**(fvar(1)*fvar(36)))
+fvar(39)=fvar(0)*(1.61803398875**(fvar(1)*(1-abs(fvar(36)-2*floor(fvar(36)/2.0)-1))))
 
 [state ]
 type=varset
@@ -3921,12 +3984,38 @@ trigger1=sysvar(2)<var(2)-1
 trigger1=sysvar(2)+1-var(45)<var(56)
 fvar(37)=(1-cos(pi*(sysvar(2)+1-var(45))/var(56)))/2.0
 
+;; 螺旋を球の外縁が収まる領域へ写し、解放位置から補間する。
+
+[state ]
+type=varset
+trigger1=var(44)=0
+trigger1=sysvar(2)<var(2)-1
+fvar(36)=fvar(19)+(fvar(18)-2*fvar(19))*(var(48)+(var(49)-var(48))*fvar(38)+fvar(39)*sin(fvar(35))+fvar(8)*fvar(21))/var(58)
+
+[state ]
+type=varset
+trigger1=var(44)=0
+trigger1=sysvar(2)<var(2)-1
+fvar(35)=fvar(19)+(var(50)-2*fvar(19))*(var(47)+(var(50)-2*var(47))*fvar(38)+fvar(39)*cos(fvar(35)))/var(50)
+
+[state ]
+type=varset
+trigger1=var(44)=0
+trigger1=sysvar(2)<var(2)-1
+fvar(35)=fvar(33)+fvar(37)*(fvar(35)-fvar(33))
+
+[state ]
+type=varset
+trigger1=var(44)=0
+trigger1=sysvar(2)<var(2)-1
+fvar(36)=fvar(34)+fvar(37)*(fvar(36)-fvar(34))
+
 [state ]
 type=velset
 trigger1=var(44)=0
 trigger1=sysvar(2)<var(2)-1
-x=(fvar(33)+fvar(37)*(var(47)+(var(50)-2*var(47))*fvar(38)+fvar(39)*cos(fvar(35))-fvar(33))-screenpos x)*facing
-y=fvar(34)+fvar(37)*(var(48)+(var(49)-var(48))*fvar(38)+fvar(39)*sin(fvar(35))+fvar(8)*fvar(21)-fvar(34))-screenpos y
+x=(ifelse(fvar(35)<fvar(19),fvar(19),ifelse(fvar(35)>var(50)-fvar(19),var(50)-fvar(19),fvar(35)))-screenpos x)*facing
+y=ifelse(fvar(36)<fvar(19),fvar(19),ifelse(fvar(36)>fvar(18)-fvar(19),fvar(18)-fvar(19),fvar(36)))-screenpos y
 
 [state ]
 type=sprpriority
