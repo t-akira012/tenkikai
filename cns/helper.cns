@@ -5745,17 +5745,17 @@ var(5)=var(1)
 [state ]
 type=varset
 trigger1=1
-var(9)=216
+var(9)=108
 
 [state ]
 type=varset
 trigger1=1
-var(10)=186
+var(10)=93
 
 [state ]
 type=varset
 trigger1=1
-var(11)=132
+var(11)=66
 
 [state ]
 type=varset
