@@ -8296,6 +8296,13 @@ type=varset
 trigger1=1
 var(50)=3
 
+;; 破裂時の楕円を下げる距離
+
+[state ]
+type=varset
+trigger1=1
+var(56)=5
+
 ;; 根元の底辺を覆う光球の発出範囲、速度、寿命と描画順
 
 [state ]
@@ -8322,11 +8329,6 @@ var(54)=3
 type=varset
 trigger1=1
 var(55)=6
-
-[state ]
-type=varset
-trigger1=1
-var(56)=1
 
 ;; 底辺を覆う粒のほかに、発動ごとに偏る飛散の塊を作る
 
@@ -8721,7 +8723,7 @@ fvar(29)=0
 type=varset
 trigger1=var(36)<var(19)
 trigger1=sysvar(2)<var(17)+var(0)
-fvar(29)=var(45+var(36))-var(50)
+fvar(29)=var(45+var(36))-var(50)-ifelse(var(36)>=var(40),var(56),0)
 
 [state ]
 type=varset
@@ -8730,11 +8732,16 @@ trigger1=fvar(32)<var(45+var(36))
 fvar(32)=var(45+var(36))
 
 [state ]
+type=varset
+trigger1=fvar(29)>0
+fvar(31)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))+ifelse(var(36)>=var(40),var(56),0)
+
+[state ]
 type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
+pos=0,fvar(31)
 bindtime=1
 removetime=1
 scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
@@ -8750,7 +8757,7 @@ type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
+pos=0,fvar(31)
 bindtime=1
 removetime=1
 scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
@@ -8866,7 +8873,7 @@ fvar(30)=fvar(16)+fvar(32)*(26.0/fvar(2)-0.5)
 [state ]
 type=varset
 trigger1=fvar(29)>0
-fvar(30)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))+var(45+var(36))*(0.5-1.0/var(49))
+fvar(30)=fvar(31)+var(45+var(36))*(0.5-1.0/var(49))
 
 [state ]
 type=varset
@@ -8984,7 +8991,7 @@ vel=ifelse(fvar(28)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35)*fvar(35)+var(
 scale=fvar(39),fvar(39)
 removetime=var(55)-floor(fvar(35)*var(55)/2)
 sprpriority=var(6)+1
-ontop=var(56)
+ontop=1
 ownpal=1
 trans=add
 pausemovetime=99990000000
@@ -9024,7 +9031,7 @@ accel=-fvar(28)*random/(999.0*var(3)),fvar(38)/fvar(39)
 scale=fvar(10)+(fvar(11)-fvar(10))*fvar(36),fvar(10)+(fvar(11)-fvar(10))*fvar(36)
 removetime=var(3)
 sprpriority=var(6)+1
-ontop=var(56)
+ontop=1
 ownpal=1
 trans=add
 pausemovetime=99990000000
