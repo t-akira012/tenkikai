@@ -8538,42 +8538,42 @@ var(27)=0
 [state ]
 type=varset
 trigger1=1
-var(28)=2
+var(28)=6
 
 [state ]
 type=varset
 trigger1=1
-var(29)=3
+var(29)=9
 
 [state ]
 type=varset
 trigger1=1
-var(30)=24
+var(30)=72
 
 [state ]
 type=varset
 trigger1=1
-var(31)=8
+var(31)=24
 
 [state ]
 type=varset
 trigger1=1
-var(32)=4
+var(32)=12
 
 [state ]
 type=varset
 trigger1=1
-var(33)=3
+var(33)=9
 
 [state ]
 type=varset
 trigger1=1
-var(34)=2
+var(34)=6
 
 [state ]
 type=varset
 trigger1=1
-var(35)=1
+var(35)=3
 
 ;; 加速前の時間と柱全体の表示時間
 
