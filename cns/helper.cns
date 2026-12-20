@@ -8723,7 +8723,7 @@ fvar(29)=0
 type=varset
 trigger1=var(36)<var(19)
 trigger1=sysvar(2)<var(17)+var(0)
-fvar(29)=var(45+var(36))-var(50)-ifelse(var(36)>=var(40),var(56),0)
+fvar(29)=var(45+var(36))-var(50)
 
 [state ]
 type=varset
@@ -8734,14 +8734,14 @@ fvar(32)=var(45+var(36))
 [state ]
 type=varset
 trigger1=fvar(29)>0
-fvar(31)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))+ifelse(var(36)>=var(40),var(56),0)
+fvar(31)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
 
 [state ]
 type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,fvar(31)
+pos=0,fvar(31)+ifelse(var(36)>=var(40),var(56),0)
 bindtime=1
 removetime=1
 scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
@@ -8757,7 +8757,7 @@ type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,fvar(31)
+pos=0,fvar(31)+ifelse(var(36)>=var(40),var(56),0)
 bindtime=1
 removetime=1
 scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
@@ -8863,7 +8863,7 @@ type=changestate
 trigger1=(frontedgedist<0)||(backedgedist<0)
 value=599900
 
-;; 正方形素材の描画下端は原点下26px。楕円が出ている間は楕円の下端を使う
+;; 光球の基準は柱の底辺。楕円が出ている間は位置補正前の楕円下端を使う
 
 [state ]
 type=varset
