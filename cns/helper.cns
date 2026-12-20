@@ -5875,7 +5875,7 @@ var(28)=1
 [state ]
 type=varset
 trigger1=1
-var(31)=var(2)
+var(31)=70
 
 [state ]
 type=varset
