@@ -6975,7 +6975,7 @@ postype=p1
 pos=0,0
 bindtime=-1
 removetime=var(59)
-scale=const(size.xscale)*fvar(0)*fvar(2),const(size.yscale)*fvar(1)*fvar(2)
+scale=1.25*const(size.xscale)*fvar(0)*fvar(2),1.25*const(size.yscale)*fvar(1)*fvar(2)
 sprpriority=var(58)-var(9)
 ownpal=1
 trans=sub
@@ -6987,7 +6987,7 @@ type=modifyexplod
 trigger1=var(7)>0
 trigger1=numexplod(var(7))
 id=var(7)
-scale=const(size.xscale)*fvar(0)*fvar(2),const(size.yscale)*fvar(1)*fvar(2)
+scale=1.25*const(size.xscale)*fvar(0)*fvar(2),1.25*const(size.yscale)*fvar(1)*fvar(2)
 sprpriority=var(58)-var(9)
 
 [state ]
