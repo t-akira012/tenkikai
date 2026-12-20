@@ -8279,7 +8279,12 @@ type=varset
 trigger1=1
 var(48)=3
 
-;; 根元の底辺を覆う範囲、手前への速度、短い寿命と描画順
+;; 根元の底辺を覆う光球の合成、発出範囲、速度、寿命と描画順
+
+[state ]
+type=varset
+trigger1=1
+var(50)=128
 
 [state ]
 type=varset
@@ -8309,7 +8314,7 @@ var(55)=6
 [state ]
 type=varset
 trigger1=1
-var(56)=5
+var(56)=1
 
 ;; 底辺を覆う粒のほかに、発動ごとに偏る飛散の塊を作る
 
@@ -8936,9 +8941,10 @@ bindtime=1
 vel=ifelse(fvar(28)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35)*fvar(35)+var(54)*fvar(38)),var(54)*fvar(38)-fvar(14)
 scale=fvar(39),fvar(39)
 removetime=var(55)-floor(fvar(35)*(var(55)-var(19)))
-sprpriority=var(56)
+ontop=var(56)
 ownpal=1
-trans=add
+trans=addalpha
+alpha=256-var(50),var(50)
 pausemovetime=99990000000
 supermovetime=99990000000
 
