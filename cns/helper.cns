@@ -8296,7 +8296,7 @@ type=varset
 trigger1=1
 var(50)=3
 
-;; 破裂楕円のY補正、寸法と時間の倍率
+;; 破裂楕円のY補正、寸法倍率、表示時間
 
 [state ]
 type=varset
@@ -8307,6 +8307,11 @@ var(56)=5
 type=varset
 trigger1=1
 fvar(31)=1.5
+
+[state ]
+type=varset
+trigger1=1
+fvar(37)=7
 
 ;; 根元の底辺を覆う光球の発出範囲、速度、寿命と描画順
 
@@ -8761,7 +8766,7 @@ var(37)=var(36)
 [state ]
 type=varset
 trigger1=sysvar(2)>=var(38)
-var(37)=ceil((var(38)+floor((sysvar(2)-var(38))/fvar(31))+1)*4.0/var(17))-1
+var(37)=ceil((var(38)+floor((sysvar(2)-var(38))*(var(17)-var(38))/fvar(37))+1)*4.0/var(17))-1
 
 [state ]
 type=varset
@@ -8963,12 +8968,12 @@ fvar(36)=random/999.0
 [state ]
 type=varset
 trigger1=1
-fvar(37)=fvar(3)+(fvar(4)-fvar(3))*fvar(36)
+fvar(39)=fvar(3)+(fvar(4)-fvar(3))*fvar(36)
 
 [state ]
 type=varset
 trigger1=var(36)=[2,3]
-fvar(37)=fvar(5)+(fvar(6)-fvar(5))*fvar(36)
+fvar(39)=fvar(5)+(fvar(6)-fvar(5))*fvar(36)
 
 [state ]
 type=explod
@@ -8979,7 +8984,7 @@ postype=p1
 pos=floor(fvar(34)*fvar(0)*fvar(9)/2),floor(fvar(16)-fvar(32))
 bindtime=1
 vel=0,-fvar(7)-(fvar(8)-fvar(7))*fvar(35)
-scale=fvar(37),fvar(37)
+scale=fvar(39),fvar(39)
 removetime=var(2)
 sprpriority=var(6)+1
 ownpal=1
