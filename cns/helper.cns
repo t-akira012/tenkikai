@@ -8708,7 +8708,7 @@ type=varset
 trigger1=1
 var(12)=parent,id
 
-;; 明光弾と同じ加算残像
+;; 光球の加算残像
 
 [state ]
 type=varset
@@ -8748,17 +8748,17 @@ var(19)=1
 [state ]
 type=varset
 trigger1=1
-fvar(17)=0.25
+fvar(17)=0.60
 
 [state ]
 type=varset
 trigger1=1
-fvar(18)=0.30
+fvar(18)=0.65
 
 [state ]
 type=varset
 trigger1=1
-fvar(19)=0.45
+fvar(19)=0.80
 
 [state ]
 type=varset
