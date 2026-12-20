@@ -136,6 +136,8 @@ trigger2=root,stateno=3001
 trigger3=root,stateno=[190,191]
 trigger4=root,stateno=192
 trigger4=root,time<1
+trigger5=root,stateno=3000
+trigger5=root,anim=301
 var(22)=var(22)|256
 ignorehitpause=1
 

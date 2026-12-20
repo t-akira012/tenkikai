@@ -2351,11 +2351,37 @@ ownpal=1
 supermovetime=90
 
 [state ]
+type=posfreeze
+trigger1=1
+value=1
+
+[state ]
+type=changeanim
+trigger1=anim!=301
+value=anim
+elem=animelemno(0)
+
+[state ]
+type=changeanim
+triggerall=anim!=301
+trigger1=numhelper(504050)>0
+trigger1=(helper(504050),var(31))>0
+trigger1=time>=(helper(504050),var(31))/2
+trigger2=!numhelper(504050)
+trigger2=time>=35
+value=301
+
+[state ]
+type=afterimage
+trigger1=anim=301
+time=0
+
+[state ]
 type=superpause
 trigger1=!time
 persistent=0
 time=90
-movetime=0
+movetime=90
 anim=-1
 sound=-1
 darken=0
@@ -2364,7 +2390,7 @@ unhittable=0
 
 [state ]
 type=changestate
-trigger1=time>=1
+trigger1=time>=90
 value=3001
 
 ;-------------------------------------------------
