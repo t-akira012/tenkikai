@@ -8750,7 +8750,14 @@ fvar(6)=atan(fvar(11)*(parent,var(4))/(fvar(2)*(parent,var(5))))+ifelse(fvar(2)<
 [state ]
 type=varset
 trigger1=1
-fvar(7)=6*pi+(45+59*random/999.0)*pi/180.0-fvar(6)
+fvar(7)=8*pi+(45+59*random/999.0)*pi/180.0-fvar(6)
+
+;; 1周増やした分だけ、角度あたりの拡大率を下げる
+
+[state ]
+type=varset
+trigger1=1
+fvar(16)=2*(fvar(7)-2*pi)/(pi*fvar(7))
 
 [state ]
 type=varset
@@ -10167,7 +10174,7 @@ trigger1=sysvar(2)<var(11)
 x=fvar(1)+fvar(10)*fvar(12)
 y=fvar(5)+fvar(11)*fvar(12)
 
-;; 待機の後、選択した半径で黄金螺旋を描く
+;; 待機の後、選択した半径で対数螺旋を描く
 
 [state ]
 type=varset
@@ -10184,7 +10191,7 @@ fvar(4)=fvar(7)*(sysvar(2)-var(10)+1)*1.0/var(0)
 [state ]
 type=varset
 trigger1=sysvar(2)>=var(10)
-fvar(9)=fvar(8)*fvar(15)*1.61803398875**(2*(fvar(4)-fvar(7))/pi)
+fvar(9)=fvar(8)*fvar(15)*1.61803398875**(fvar(16)*(fvar(4)-fvar(7)))
 
 [state ]
 type=varset
