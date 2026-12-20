@@ -8513,20 +8513,7 @@ var(6)=200
 [state ]
 type=varset
 trigger1=1
-var(7)=ifelse(random<500,-1,1)
-
-[state ]
-type=varset
-trigger1=var(7)>0&&frontedgedist<var(3)
-trigger1=backedgedist>=var(3)
-trigger2=var(7)<0&&backedgedist<var(3)
-trigger2=frontedgedist>=var(3)
-var(7)=-var(7)
-
-[state ]
-type=varset
-trigger1=1
-fvar(3)=ifelse(var(7)>0,frontedgedist,backedgedist)
+fvar(3)=frontedgedist
 
 [state ]
 type=varset
@@ -8541,7 +8528,7 @@ fvar(1)=pos x
 [state ]
 type=varset
 trigger1=1
-fvar(2)=var(7)*facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.0,ifelse(fvar(3)>0,fvar(3),0))
+fvar(2)=facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.0,ifelse(fvar(3)>0,fvar(3),0))
 
 [state ]
 type=varset
