@@ -473,7 +473,7 @@ Loopstart
 
 [Begin Action 506000]
 Clsn1Default: 1
- Clsn1[0] = -12,-12,12,12
+ Clsn1[0] = -6,-6,6,6
 LoopStart
 16000,0, 0,0, 1
 16000,1, 0,0, 1
