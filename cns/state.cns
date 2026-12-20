@@ -2295,6 +2295,16 @@ ctrl=0
 ;; 白フラッシュ、暗転、アイキャッチを一つの経過tickで同期する。
 
 [state ]
+type=removeexplod
+trigger1=!time
+id=31000
+
+[state ]
+type=removeexplod
+trigger1=!time
+id=31001
+
+[state ]
 type=helper
 trigger1=!time
 persistent=0
@@ -2323,5 +2333,20 @@ unhittable=0
 [state ]
 type=changestate
 trigger1=time>=1
+value=3001
+
+;-------------------------------------------------
+
+[statedef 3001]
+type=a
+movetype=I
+physics=N
+ctrl=0
+velset=0,0
+
+[state ]
+type=changestate
+trigger1=time>=480
+trigger2=roundstate!=2
 value=0
 ctrl=1

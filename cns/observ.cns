@@ -179,6 +179,7 @@ ignorehitpause=1
 [state ]
 type=helper
 triggerall=!ishelper
+triggerall=stateno!=[3000,3001]
 triggerall=pos y>=-20
 triggerall=abs(vel x)<1
 trigger1=!(var(0)%24)
@@ -198,6 +199,7 @@ ignorehitpause=1
 [state ]
 type=helper
 triggerall=!ishelper
+triggerall=stateno!=[3000,3001]
 triggerall=pos y>=-20
 triggerall=abs(vel x)<1
 trigger1=!(var(0)%24)

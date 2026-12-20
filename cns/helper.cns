@@ -132,6 +132,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=(root,stateno=102)||(root,stateno=107)||(root,stateno=301)||(root,stateno=1303)||(root,stateno=1305)
+trigger2=root,stateno=3001
 var(22)=var(22)|256
 ignorehitpause=1
 
@@ -2976,6 +2977,19 @@ physics=N
 ctrl=0
 
 [state ]
+type=afterimage
+triggerall=root,stateno=[3000,3001]
+trigger1=ishelper(500020)
+trigger2=ishelper(500021)
+time=0
+
+[state ]
+type=destroyself
+triggerall=root,stateno=[3000,3001]
+trigger1=ishelper(500020)
+trigger2=ishelper(500021)
+
+[state ]
 type=changestate
 trigger1=var(10)>0
 value=500902
@@ -5810,7 +5824,22 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(1)=90
+var(35)=90
+
+[state ]
+type=varset
+trigger1=1
+var(1)=var(35)+480
+
+[state ]
+type=varset
+trigger1=1
+var(36)=3000
+
+[state ]
+type=varset
+trigger1=1
+var(37)=3001
 
 [state ]
 type=varset
@@ -5916,7 +5945,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(1)-1
+sysvar(3)=ifelse(var(36)>0,-1,var(1)-1)
 
 [state ]
 type=varset
@@ -5944,6 +5973,13 @@ velset=0,0
 
 [state ]
 type=varset
+triggerall=var(36)>0
+trigger1=(root,stateno)<var(36)
+trigger2=(root,stateno)>var(37)
+sysvar(1)=sysvar(1)|2
+
+[state ]
+type=varset
 trigger1=var(29)>0
 trigger1=!playeridexist(var(29))
 sysvar(1)=sysvar(1)|2
@@ -5959,22 +5995,33 @@ trigger1=var(29)>0
 var(30)=(root,numhelper(504010))+(root,numhelper(504020))+(root,numhelper(504030))
 
 [state ]
+type=varset
+trigger1=1
+var(38)=sysvar(2)%var(5)
+
+[state ]
+type=varset
+trigger1=var(36)>0
+trigger1=sysvar(2)>=var(5)
+var(38)=var(5)-1
+
+[state ]
 type=bgpalfx
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
-trigger1=(sysvar(2)%var(5))<var(2)
+trigger1=var(38)<var(2)
 time=var(28)
-mul=var(6)+(var(9)-var(6))*(sysvar(2)%var(5))/var(2),var(7)+(var(10)-var(7))*(sysvar(2)%var(5))/var(2),var(8)+(var(11)-var(8))*(sysvar(2)%var(5))/var(2)
-add=var(15)+(var(18)-var(15))*(sysvar(2)%var(5))/var(2),var(16)+(var(19)-var(16))*(sysvar(2)%var(5))/var(2),var(17)+(var(20)-var(17))*(sysvar(2)%var(5))/var(2)
-color=var(24)+(var(25)-var(24))*(sysvar(2)%var(5))/var(2)
+mul=var(6)+(var(9)-var(6))*var(38)/var(2),var(7)+(var(10)-var(7))*var(38)/var(2),var(8)+(var(11)-var(8))*var(38)/var(2)
+add=var(15)+(var(18)-var(15))*var(38)/var(2),var(16)+(var(19)-var(16))*var(38)/var(2),var(17)+(var(20)-var(17))*var(38)/var(2)
+color=var(24)+(var(25)-var(24))*var(38)/var(2)
 invertall=var(27)
 
 [state ]
 type=bgpalfx
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
-trigger1=(sysvar(2)%var(5))>=var(2)
-trigger1=(sysvar(2)%var(5))<var(2)+var(3)
+trigger1=var(38)>=var(2)
+trigger1=var(38)<var(2)+var(3)
 time=var(28)
 mul=var(9),var(10),var(11)
 add=var(18),var(19),var(20)
@@ -5985,12 +6032,12 @@ invertall=var(27)
 type=bgpalfx
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
-trigger1=(sysvar(2)%var(5))>=var(2)+var(3)
-trigger1=(sysvar(2)%var(5))<var(2)+var(3)+var(4)
+trigger1=var(38)>=var(2)+var(3)
+trigger1=var(38)<var(2)+var(3)+var(4)
 time=var(28)
-mul=var(9)+(var(12)-var(9))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4),var(10)+(var(13)-var(10))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4),var(11)+(var(14)-var(11))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4)
-add=var(18)+(var(21)-var(18))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4),var(19)+(var(22)-var(19))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4),var(20)+(var(23)-var(20))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4)
-color=var(25)+(var(26)-var(25))*((sysvar(2)%var(5))-var(2)-var(3)+1)/var(4)
+mul=var(9)+(var(12)-var(9))*(var(38)-var(2)-var(3)+1)/var(4),var(10)+(var(13)-var(10))*(var(38)-var(2)-var(3)+1)/var(4),var(11)+(var(14)-var(11))*(var(38)-var(2)-var(3)+1)/var(4)
+add=var(18)+(var(21)-var(18))*(var(38)-var(2)-var(3)+1)/var(4),var(19)+(var(22)-var(19))*(var(38)-var(2)-var(3)+1)/var(4),var(20)+(var(23)-var(20))*(var(38)-var(2)-var(3)+1)/var(4)
+color=var(25)+(var(26)-var(25))*(var(38)-var(2)-var(3)+1)/var(4)
 invertall=var(27)
 
 [state ]
@@ -6049,12 +6096,20 @@ id=var(33)
 postype=left
 pos=160,240-floor(var(34)*fvar(0)+0.5)
 facing=1
-bindtime=var(1)-sysvar(2)
-removetime=var(1)-sysvar(2)
-supermovetime=var(1)-sysvar(2)
+bindtime=var(35)-sysvar(2)
+removetime=var(35)-sysvar(2)
+supermovetime=var(35)-sysvar(2)
 scale=fvar(0),fvar(0)
 sprpriority=32766
 ownpal=1
+
+[state ]
+type=removeexplod
+triggerall=var(33)>0
+triggerall=numexplod(var(33))>0
+trigger1=(sysvar(1)&2)!=0
+trigger2=(root,stateno)=var(37)
+id=var(33)
 
 [state ]
 type=playerpush
