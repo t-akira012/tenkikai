@@ -5816,7 +5816,12 @@ var(35)=90
 [state ]
 type=varset
 trigger1=1
-var(1)=var(35)+480
+var(4)=30
+
+[state ]
+type=varset
+trigger1=1
+var(1)=var(35)+180+var(4)
 
 [state ]
 type=varset
@@ -5836,7 +5841,7 @@ var(2)=30
 [state ]
 type=varset
 trigger1=1
-var(3)=var(1)-var(2)
+var(3)=var(1)-var(2)-var(4)
 
 [state ]
 type=varset
@@ -5876,12 +5881,32 @@ var(11)=32
 [state ]
 type=varset
 trigger1=1
+var(12)=256
+
+[state ]
+type=varset
+trigger1=1
+var(13)=256
+
+[state ]
+type=varset
+trigger1=1
+var(14)=256
+
+[state ]
+type=varset
+trigger1=1
 var(24)=256
 
 [state ]
 type=varset
 trigger1=1
 var(25)=256
+
+[state ]
+type=varset
+trigger1=1
+var(26)=256
 
 [state ]
 type=varset
@@ -6001,8 +6026,39 @@ velset=0,0
 [state ]
 type=varset
 triggerall=var(36)>0
+triggerall=!var(45)
 trigger1=(root,stateno)<var(36)
 trigger2=(root,stateno)>var(37)
+var(45)=sysvar(2)+1
+
+;; フェードイン中に中断された場合は、その時点の明度から戻す。
+
+[state ]
+type=varset
+triggerall=var(45)>0
+triggerall=sysvar(2)=var(45)-1
+trigger1=sysvar(2)<var(2)
+var(9)=var(6)+(var(9)-var(6))*sysvar(2)/var(2)
+
+[state ]
+type=varset
+triggerall=var(45)>0
+triggerall=sysvar(2)=var(45)-1
+trigger1=sysvar(2)<var(2)
+var(10)=var(7)+(var(10)-var(7))*sysvar(2)/var(2)
+
+[state ]
+type=varset
+triggerall=var(45)>0
+triggerall=sysvar(2)=var(45)-1
+trigger1=sysvar(2)<var(2)
+var(11)=var(8)+(var(11)-var(8))*sysvar(2)/var(2)
+
+[state ]
+type=varset
+triggerall=var(45)>0
+trigger1=sysvar(2)-var(45)+1>=var(4)
+trigger2=(root,stateno)=var(36)
 sysvar(1)=sysvar(1)|2
 
 [state ]
@@ -6029,8 +6085,14 @@ var(38)=sysvar(2)%var(5)
 [state ]
 type=varset
 trigger1=var(36)>0
-trigger1=sysvar(2)>=var(5)
-var(38)=var(5)-1
+trigger1=!var(45)
+trigger1=sysvar(2)>=var(2)+var(3)
+var(38)=var(2)+var(3)-1
+
+[state ]
+type=varset
+trigger1=var(45)>0
+var(38)=var(2)+var(3)+sysvar(2)-var(45)+1
 
 [state ]
 type=bgpalfx
@@ -6166,6 +6228,7 @@ var(32)=0
 type=varset
 trigger1=var(31)>0
 trigger1=!var(43)
+trigger1=!var(45)
 trigger1=sysvar(2)<var(31)
 var(32)=floor(128*(1-cos(2*pi*sysvar(2)/var(31)))+0.5)
 
@@ -6187,6 +6250,7 @@ alpha=var(32),256-var(32)
 type=explod
 triggerall=(sysvar(1)&2)=0
 triggerall=var(33)>0
+triggerall=!var(45)
 trigger1=sysvar(2)=var(31)/2
 anim=var(33)
 id=var(33)
@@ -6206,6 +6270,7 @@ triggerall=var(33)>0
 triggerall=numexplod(var(33))>0
 trigger1=(sysvar(1)&2)!=0
 trigger2=(root,stateno)=var(37)
+trigger3=var(45)>0
 id=var(33)
 
 [state ]
