@@ -2283,3 +2283,47 @@ type=changestate
 trigger1=time>=12
 value=0
 ctrl=1
+
+;-------------------------------------------------
+
+[statedef 3000]
+type=a
+movetype=I
+physics=N
+ctrl=0
+
+;; 画面に固定したアイキャッチと同時に標準暗転付きの停止を開始する。
+
+[state ]
+type=explod
+trigger1=!time
+persistent=0
+anim=30000
+id=30000
+postype=left
+pos=160,120
+facing=1
+bindtime=60
+removetime=60
+supermovetime=60
+scale=320.0/1614,240.0/974
+ontop=1
+ownpal=1
+
+[state ]
+type=superpause
+trigger1=!time
+persistent=0
+time=60
+movetime=0
+anim=-1
+sound=-1
+darken=1
+p2defmul=1
+unhittable=0
+
+[state ]
+type=changestate
+trigger1=time>=1
+value=0
+ctrl=1

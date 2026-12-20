@@ -51,6 +51,11 @@ command=D,D,y
 time=30
 
 [Command]
+name="super_cut_in"
+command=D,D,D,D,x
+time=30
+
+[Command]
 name="light_pillar"
 command=D,D,x
 time=30
@@ -247,10 +252,27 @@ var(2)=var(2)|262144
 [state ]
 type=varset
 trigger1=(var(2)&-2147483648)=0
+trigger1=command="super_cut_in"
+var(2)=var(2)|1048576
+
+[state ]
+type=varset
+trigger1=(var(2)&-2147483648)=0
 trigger1=command="light_pillar"
 var(2)=var(2)|524288
 
 ;; 入力ビットによる状態遷移
+
+;; 超必殺技アイキャッチ
+
+[state ]
+type=changestate
+value=3000
+triggerall=roundstate=2
+triggerall=(var(2)&1048576)!=0
+trigger1=(var(2)&-2147483648)!=0
+trigger2=(var(2)&-2147483648)=0
+trigger2=ctrl
 
 ;; 画面横断突進
 

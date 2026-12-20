@@ -28,6 +28,7 @@ INPUTS = (
     (16, "one_handed_projectile", "D,D,b", 65536),
     (18, "bachibachi", "D,D,y", 262144),
     (19, "light_pillar", "D,D,x", 524288),
+    (20, "super_cut_in", "D,D,D,D,x", 1048576),
 )
 
 
