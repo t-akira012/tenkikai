@@ -1692,7 +1692,6 @@ animtype=hard
 damage=95,5
 getpower=0,0
 priority=4,hit
-guardflag=MA
 hitflag=MAF
 pausetime=8,7
 sparkxy=-10,-60

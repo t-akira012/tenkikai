@@ -4291,7 +4291,6 @@ animtype=hard
 damage=95,5
 getpower=0,0
 priority=4,hit
-guardflag=MA
 hitflag=MAF
 pausetime=8,7
 sparkxy=-10,-60
@@ -9192,7 +9191,7 @@ var(5)=11
 [state ]
 type=varset
 trigger1=1
-fvar(0)=0.40
+fvar(0)=0.28
 
 [state ]
 type=varset
