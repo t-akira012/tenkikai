@@ -5859,17 +5859,17 @@ var(8)=256
 [state ]
 type=varset
 trigger1=1
-var(9)=64
+var(9)=32
 
 [state ]
 type=varset
 trigger1=1
-var(10)=64
+var(10)=32
 
 [state ]
 type=varset
 trigger1=1
-var(11)=64
+var(11)=32
 
 [state ]
 type=varset
@@ -9238,6 +9238,96 @@ type=changestate
 trigger1=1
 value=599000
 
+[statedef 511005]
+type=a
+movetype=I
+physics=N
+ctrl=0
+anim=506000
+velset=0,32
+
+;; 超必殺技の光弾は螺旋部分を通らず、同じ着地処理へ進む。
+
+[state ]
+type=varset
+trigger1=1
+var(1)=192
+
+[state ]
+type=varset
+trigger1=1
+var(2)=256
+
+[state ]
+type=varset
+trigger1=1
+fvar(0)=0.40
+
+[state ]
+type=varset
+trigger1=1
+var(20)=1
+
+[state ]
+type=varset
+trigger1=1
+var(21)=511006
+
+[state ]
+type=varset
+trigger1=1
+var(22)=3001
+
+[state ]
+type=varset
+trigger1=1
+sysvar(0)=16384
+
+[state ]
+type=varset
+trigger1=1
+sysvar(1)=1
+
+[state ]
+type=varset
+trigger1=1
+sysvar(2)=0
+
+[state ]
+type=varset
+trigger1=1
+sysvar(3)=ceil(abs(pos y)/vel y)+2
+
+[state ]
+type=varset
+trigger1=1
+sysvar(4)=0
+
+[state ]
+type=changestate
+trigger1=1
+value=599000
+
+[statedef 511006]
+type=a
+movetype=I
+physics=N
+ctrl=0
+anim=301
+velset=0,0
+
+;; 超必殺技の柱は通常の寸法と合成を使い、固有の背景暗転と判定を発生させない。
+
+[state ]
+type=varset
+trigger1=1
+var(27)=1
+
+[state ]
+type=changestate
+trigger1=1
+value=511000
+
 ;; 光柱：技が指定したXを生成位置とし、原点を地面へ置く
 
 [statedef 511000]
@@ -9315,7 +9405,7 @@ var(10)=500051
 [state ]
 type=varset
 trigger1=1
-var(11)=504030
+var(11)=ifelse(var(27)=0,504030,0)
 
 [state ]
 type=varset
@@ -9647,11 +9737,6 @@ var(25)=6
 type=varset
 trigger1=1
 var(26)=4
-
-[state ]
-type=varset
-trigger1=1
-var(27)=0
 
 [state ]
 type=varset
@@ -9989,6 +10074,7 @@ supermovetime=99990000000
 [state ]
 type=helper
 trigger1=!sysvar(2)
+trigger1=var(11)>0
 name="pillar_darkening"
 id=var(11)
 stateno=var(11)
@@ -10386,6 +10472,7 @@ alpha=var(2),256-var(2)
 
 [state ]
 type=projectile
+triggerall=(parent,var(27))=0
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=ishelper(511002)
@@ -10591,6 +10678,11 @@ trans=addalpha
 alpha=var(1),var(2)
 
 [state ]
+type=changestate
+trigger1=var(20)>0
+value=511945
+
+[state ]
 type=helper
 trigger1=sysvar(2)=var(10)+var(5)
 name="falling_ball_fibonacci_light"
@@ -10718,13 +10810,37 @@ fall=1
 hitonce=0
 
 [state ]
+type=changestate
+trigger1=1
+value=511945
+
+[statedef 511945]
+type=a
+movetype=I
+physics=N
+ctrl=0
+
+[state ]
+type=varset
+trigger1=var(22)>0
+trigger1=(root,stateno)!=var(22)
+sysvar(1)=sysvar(1)|2
+
+[state ]
+type=posset
+trigger1=var(20)>0
+trigger1=pos y>0
+y=0
+
+[state ]
 type=helper
+triggerall=(sysvar(1)&2)=0
 trigger1=roundstate=2
 trigger1=sysvar(2)>=var(10)
 trigger1=pos y>=0
 name="light_pillar_from_falling_ball"
-id=511000
-stateno=511000
+id=ifelse(var(21)>0,var(21),511000)
+stateno=ifelse(var(21)>0,var(21),511000)
 helpertype=normal
 postype=p1
 pos=0,0

@@ -18,6 +18,8 @@
 
 90tickの停止が終わると本編に入り、480tickの間、背景を暗転させたままキャラクターと残像を非表示にする。足元波紋とSprite `31000,0` の浮遊文字は発動時に消し、本編終了まで表示しない。終了時に暗転を解除し、キャラクターの表示と通常操作を再開する。
 
+本編中は画面上端から、横位置と発出間隔を抽選して光弾を高速で落とす。光弾が地面に達した位置に[光柱](../design/effect/011-light-pillar.md)を出す。すべての柱を基準寸法と通常の合成方式で描画し、背景は強く暗転させる。
+
 ### 2. 攻撃定義
 
 攻撃判定と命中処理は対象外。通常操作で `ctrl` がある場合に発動する。
@@ -28,4 +30,4 @@
 
 ## 実装対応
 
-StateDef `-1` は入力bit 20からStateDef `3000`へ遷移する。StateDef `3000` は[背景色変更Helper](../design/effect/004-background-color.md)を生成して `SuperPause` を開始する。Helperは白フラッシュと暗転を進め、フラッシュのピークでアイキャッチSprite `30000,0` を使うAction `30000` のExplodを生成する。本編のStateDef `3001` では `the_controller` の全体非表示フラグを使う。
+StateDef `-1` は入力bit 20からStateDef `3000`へ遷移する。StateDef `3000` は[背景色変更Helper](../design/effect/004-background-color.md)を生成して `SuperPause` を開始する。Helperは白フラッシュと暗転を進め、フラッシュのピークでアイキャッチSprite `30000,0` を使うAction `30000` のExplodを生成する。本編のStateDef `3001` は既存の空表示Action `301` に切り替え、`the_controller` の全体非表示フラグで頭部、Aura、残像も消す。
