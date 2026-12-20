@@ -640,5 +640,5 @@ Clsn1Default: 4
 
 [Begin Action 512002]
 Clsn1Default: 1
- Clsn1[0] = -160,-120,160,120
+ Clsn1[0] = -640,-480,640,480
 -1,0, 0,0, -1
