@@ -10642,7 +10642,17 @@ trans=addalpha
 alpha=var(2),256-var(2)
 
 [state ]
+type=changestate
+triggerall=(parent,var(27))>0
+triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
+trigger1=ishelper(511002)
+trigger1=(parent,fvar(33))>0
+value=511950
+
+[state ]
 type=projectile
+triggerall=(parent,var(27))=0
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=ishelper(511002)
@@ -10965,6 +10975,7 @@ y=0
 
 [state ]
 type=projectile
+triggerall=!var(20)
 triggerall=(sysvar(1)&2)=0
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
@@ -11028,6 +11039,63 @@ type=varset
 trigger1=sysvar(2)>=var(10)
 trigger1=pos y>=0
 sysvar(1)=sysvar(1)|2
+
+[state ]
+type=changestate
+triggerall=var(20)>0
+triggerall=(sysvar(1)&2)=0
+triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
+trigger1=sysvar(2)<sysvar(3)
+trigger1=pos y<0
+value=511950
+
+[state ]
+type=changestate
+trigger1=1
+value=599900
+
+[statedef 511950]
+type=a
+movetype=I
+physics=N
+ctrl=0
+
+;; 地表浄化専用。光弾と柱は形状だけを切り替え、命中設定を共通化する。
+
+[state ]
+type=projectile
+trigger1=1
+projid=ifelse(var(20)>0,512002,512003)
+projanim=ifelse(var(20)>0,512001,512000)
+projremove=1
+projhits=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+projscale=ifelse(var(20)>0,37.0*fvar(0)/65,(parent,fvar(33))/130.0),ifelse(var(20)>0,37.0*fvar(0)/65,((parent,fvar(32))-(parent,fvar(29)))/130.0)
+offset=0,ifelse(var(20)>0,0,floor(((parent,fvar(32))-(parent,fvar(29)))/50.0))
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+hitflag=MAFD
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,7
+air.velocity=-8,7
+fall=1
+hitonce=0
 
 [state ]
 type=changestate
