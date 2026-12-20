@@ -6483,6 +6483,11 @@ sysvar(3)=parent,var(2)-var(17)-1
 [state ]
 type=varset
 trigger1=1
+var(59)=sysvar(3)+1
+
+[state ]
+type=varset
+trigger1=1
 sysvar(4)=0
 
 [state ]
@@ -6854,7 +6859,7 @@ id=var(7)
 postype=p1
 pos=0,0
 bindtime=-1
-removetime=sysvar(3)+1
+removetime=var(59)
 scale=fvar(0)*fvar(2),fvar(1)*fvar(2)
 sprpriority=var(58)-var(9)
 ownpal=1
