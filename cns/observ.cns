@@ -228,6 +228,37 @@ freq=90
 ampl=-3
 ignorehitpause=1
 
+;; 重力球の命中時刻を暗転Helperへ渡す。
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=[2,3]
+trigger1=projhittime(512001)=[0,1]
+trigger1=!var(21)
+var(23)=var(0)
+ignorehitpause=1
+
+[state ]
+type=helper
+triggerall=!ishelper
+triggerall=roundstate=[2,3]
+trigger1=projhittime(512001)=[0,1]
+trigger1=!var(21)
+trigger1=!numhelper(504040)
+name="gravity_sphere_hit_darkening"
+id=504040
+stateno=504040
+helpertype=normal
+postype=p1
+pos=0,0
+facing=1
+keyctrl=0
+ownpal=1
+pausemovetime=99990000000
+supermovetime=99990000000
+ignorehitpause=1
+
 ;; 重力球のProjectileが命中した瞬間に白く光らせる。
 
 [state ]
