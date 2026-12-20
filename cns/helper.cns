@@ -9213,12 +9213,24 @@ type=assertspecial
 trigger1=1
 flag=noshadow
 
+;; 半幅からの縮小に合わせ、柱の全高ぶん上へ抜く
+
+[state ]
+type=varset
+trigger1=1
+fvar(1)=0
+
+[state ]
+type=varset
+trigger1=(parent,sysvar(2))>=(parent,var(17))+(parent,var(0))+(parent,var(1))
+fvar(1)=(parent,fvar(32))*(1-2*(parent,fvar(33))/(parent,fvar(0)))
+
 [state ]
 type=bindtoparent
 trigger1=1
 time=1
 facing=1
-pos=0,(parent,fvar(16))-((parent,fvar(32))+(parent,fvar(29)))/2
+pos=0,(parent,fvar(16))-((parent,fvar(32))+(parent,fvar(29)))/2-fvar(1)
 
 [state ]
 type=angledraw
