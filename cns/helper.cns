@@ -2906,22 +2906,22 @@ var(15)=121
 [state ]
 type=varset
 trigger1=1
-fvar(1)=0.84
+fvar(1)=0.28
 
 [state ]
 type=varset
 trigger1=1
-fvar(2)=0.48
+fvar(2)=0.16
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=0.024
+fvar(3)=0.008
 
 [state ]
 type=varset
 trigger1=1
-fvar(4)=0.012
+fvar(4)=0.004
 
 [state ]
 type=varset
@@ -8581,7 +8581,7 @@ var(0)=6
 [state ]
 type=varset
 trigger1=1
-var(2)=20
+var(2)=30
 
 [state ]
 type=varset
@@ -10174,7 +10174,7 @@ type=varset
 trigger1=sysvar(2)<=var(10)
 trigger1=playeridexist(var(12))
 trigger1=(parent,var(7))>0
-fvar(15)=ifelse((parent,var(7))=3,6.0,ifelse((parent,var(7))=2,3.0,1.0))
+fvar(15)=ifelse((parent,var(7))=3,4.0,ifelse((parent,var(7))=2,2.7,1.0))
 
 [state ]
 type=varset
