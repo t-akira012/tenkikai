@@ -2876,22 +2876,37 @@ var(17)=360
 [state ]
 type=varset
 trigger1=1
-fvar(1)=0.16
+var(20)=1
 
 [state ]
 type=varset
 trigger1=1
-fvar(2)=0.07
+fvar(1)=0.28
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=0.004
+fvar(2)=0.16
 
 [state ]
 type=varset
 trigger1=1
-fvar(4)=0.002
+fvar(3)=0.008
+
+[state ]
+type=varset
+trigger1=1
+fvar(4)=0.004
+
+[state ]
+type=varset
+trigger1=1
+fvar(8)=240
+
+[state ]
+type=varset
+trigger1=1
+fvar(9)=256
 
 [state ]
 type=selfstate
@@ -3227,8 +3242,14 @@ value=var(4)
 
 [state ]
 type=trans
-trigger1=1
+trigger1=!var(20)
 trans=sub
+
+[state ]
+type=trans
+trigger1=var(20)
+trans=addalpha
+alpha=floor(fvar(8)),floor(fvar(9))
 
 [state ]
 type=playerpush
@@ -8586,7 +8607,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(1)+var(2)-1
+sysvar(3)=var(1)-1
 
 [state ]
 type=varset
@@ -8636,11 +8657,6 @@ var(2)=256
 [state ]
 type=varset
 trigger1=1
-var(3)=40
-
-[state ]
-type=varset
-trigger1=1
 var(4)=502020
 
 [state ]
@@ -8656,27 +8672,7 @@ fvar(0)=0.40
 [state ]
 type=varset
 trigger1=1
-var(6)=200
-
-[state ]
-type=varset
-trigger1=1
-fvar(3)=(parent,frontedgedist)
-
-[state ]
-type=varset
-trigger1=fvar(3)>var(6)
-fvar(3)=var(6)
-
-[state ]
-type=varset
-trigger1=1
 fvar(1)=(parent,pos x)
-
-[state ]
-type=varset
-trigger1=1
-fvar(2)=facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.0,ifelse(fvar(3)>0,fvar(3),0))
 
 [state ]
 type=varset
@@ -8687,11 +8683,6 @@ var(10)=(parent,var(1))
 type=varset
 trigger1=1
 var(11)=(parent,var(2))
-
-[state ]
-type=varset
-trigger1=1
-var(12)=var(10)+var(11)
 
 [state ]
 type=varset
@@ -8708,32 +8699,29 @@ type=varset
 trigger1=1
 fvar(11)=pos y-fvar(5)
 
-;; 螺旋の始点と終点を着地座標に合わせる
+;; 初期の並びを螺旋の位相へ引き継ぐ
 
 [state ]
 type=varset
 trigger1=1
-fvar(6)=(-70+6*random/999.0)*pi/180.0
+fvar(2)=fvar(10)*facing
 
 [state ]
 type=varset
 trigger1=1
-fvar(7)=(-12+10*random/999.0)*pi/180.0-fvar(6)
+fvar(6)=atan(fvar(11)*(parent,var(4))/(fvar(2)*(parent,var(5))))+ifelse(fvar(2)<0,pi,ifelse(fvar(11)<0,2*pi,0))
+
+;; 巻き数と床に触れる半径を決める
 
 [state ]
 type=varset
 trigger1=1
-fvar(8)=1.61803398875**(2*fvar(7)/pi)
+fvar(7)=6*pi+(45+59*random/999.0)*pi/180.0-fvar(6)
 
 [state ]
 type=varset
 trigger1=1
-fvar(13)=fvar(8)*cos(fvar(6)+fvar(7))-cos(fvar(6))
-
-[state ]
-type=varset
-trigger1=1
-fvar(14)=fvar(8)*sin(fvar(6)+fvar(7))-sin(fvar(6))
+fvar(8)=-fvar(5)/sin(fvar(6)+fvar(7))
 
 [state ]
 type=varset
@@ -8753,7 +8741,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(12)+var(0)-1
+sysvar(3)=var(10)+var(0)-1
 
 [state ]
 type=varset
@@ -9987,7 +9975,8 @@ flag2=noshadow
 [state ]
 type=helper
 trigger1=roundstate=2
-trigger1=sysvar(2)=var(1)
+trigger1=!sysvar(2)
+trigger1=var(0)=var(3)
 name="light_pillar_wisp_ring_back"
 id=500060
 stateno=500060
@@ -10003,7 +9992,8 @@ supermovetime=99990000000
 [state ]
 type=helper
 trigger1=roundstate=2
-trigger1=sysvar(2)=var(1)
+trigger1=!sysvar(2)
+trigger1=var(0)=var(3)
 name="light_pillar_wisp_ring_front"
 id=500061
 stateno=500061
@@ -10091,7 +10081,7 @@ alpha=var(1),var(2)
 
 [state ]
 type=helper
-trigger1=sysvar(2)=var(12)+var(5)
+trigger1=sysvar(2)=var(10)+var(5)
 name="falling_ball_fibonacci_light"
 id=var(4)
 stateno=var(4)
@@ -10104,47 +10094,36 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
-;; 静止後、円弧と同じ補間で中心へ集まる
+;; 出現と同時に、円弧と同じ補間で中心へ集まる
 
 [state ]
 type=varset
-trigger1=sysvar(2)<var(10)
-fvar(12)=1
+trigger1=sysvar(2)<var(11)
+fvar(12)=(1+cos(pi*sysvar(2)/(var(11)-1)))/2.0
+
+[state ]
+type=posset
+trigger1=sysvar(2)<var(11)
+x=fvar(1)+fvar(10)*fvar(12)
+y=fvar(5)+fvar(11)*fvar(12)
+
+;; 待機の後、発出点を中心に黄金螺旋を描く
 
 [state ]
 type=varset
 trigger1=sysvar(2)>=var(10)
-trigger1=sysvar(2)<var(12)
-fvar(12)=(1+cos(pi*(sysvar(2)-var(10))/(var(11)-1)))/2.0
+fvar(4)=fvar(7)*(sysvar(2)-var(10)+1)*1.0/var(0)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(10)
+fvar(9)=fvar(8)*1.61803398875**(2*(fvar(4)-fvar(7))/pi)
 
 [state ]
 type=posset
-trigger1=sysvar(2)<var(12)
-x=fvar(1)+fvar(10)*fvar(12)
-y=fvar(5)+fvar(11)*fvar(12)
-
-;; 四分の一回転ごとに半径が黄金比で増す
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(12)
-fvar(3)=(sysvar(2)-var(12)+1)*1.0/var(0)
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(12)
-fvar(4)=fvar(7)*fvar(3)*fvar(3)*(2-fvar(3))
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(12)
-fvar(9)=1.61803398875**(2*fvar(4)/pi)
-
-[state ]
-type=posset
-trigger1=sysvar(2)>=var(12)
-x=fvar(1)+fvar(2)*(fvar(9)*cos(fvar(6)+fvar(4))-cos(fvar(6)))/fvar(13)
-y=ifelse(sysvar(2)<sysvar(3),fvar(5)*(1-(fvar(9)*sin(fvar(6)+fvar(4))-sin(fvar(6)))/fvar(14)),0)
+trigger1=sysvar(2)>=var(10)
+x=fvar(1)+facing*fvar(9)*cos(fvar(6)+fvar(4))
+y=ifelse(sysvar(2)<sysvar(3),fvar(5)+fvar(9)*sin(fvar(6)+fvar(4)),0)
 
 [state ]
 type=projectile
@@ -10187,7 +10166,8 @@ hitonce=0
 [state ]
 type=helper
 trigger1=roundstate=2
-trigger1=sysvar(2)>=sysvar(3)
+trigger1=sysvar(2)>=var(10)
+trigger1=pos y>=0
 name="light_pillar_from_falling_ball"
 id=511000
 stateno=511000
@@ -10204,7 +10184,8 @@ supermovetime=99990000000
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=sysvar(3)
+trigger1=sysvar(2)>=var(10)
+trigger1=pos y>=0
 sysvar(1)=sysvar(1)|2
 
 [state ]
