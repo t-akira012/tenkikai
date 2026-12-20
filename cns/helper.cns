@@ -5705,12 +5705,37 @@ var(1)=(parent,var(2))
 [state ]
 type=varset
 trigger1=1
-var(3)=var(1)
+var(2)=(parent,var(1))
 
 [state ]
 type=varset
 trigger1=1
-var(5)=var(3)
+var(3)=var(1)-var(2)-(parent,var(30))
+
+[state ]
+type=varset
+trigger1=1
+var(4)=(parent,var(30))
+
+[state ]
+type=varset
+trigger1=1
+var(5)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(6)=256
+
+[state ]
+type=varset
+trigger1=1
+var(7)=256
+
+[state ]
+type=varset
+trigger1=1
+var(8)=256
 
 [state ]
 type=varset
@@ -5730,7 +5755,32 @@ var(11)=149
 [state ]
 type=varset
 trigger1=1
+var(12)=256
+
+[state ]
+type=varset
+trigger1=1
+var(13)=256
+
+[state ]
+type=varset
+trigger1=1
+var(14)=256
+
+[state ]
+type=varset
+trigger1=1
+var(24)=256
+
+[state ]
+type=varset
+trigger1=1
 var(25)=210
+
+[state ]
+type=varset
+trigger1=1
+var(26)=256
 
 [state ]
 type=varset
