@@ -5720,17 +5720,17 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(1)=40
+var(1)=15
 
 [state ]
 type=varset
 trigger1=1
-var(2)=8
+var(2)=3
 
 [state ]
 type=varset
 trigger1=1
-var(4)=8
+var(4)=3
 
 [state ]
 type=varset
