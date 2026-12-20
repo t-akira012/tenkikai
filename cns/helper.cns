@@ -8230,6 +8230,58 @@ var(15)=511011
 [state ]
 type=varset
 trigger1=1
+var(18)=511000
+
+[state ]
+type=varset
+trigger1=1
+var(19)=3
+
+;; 根元の楕円の幅と高さ。円素材の有効直径と柱への重なり
+
+[state ]
+type=varset
+trigger1=1
+var(41)=52
+
+[state ]
+type=varset
+trigger1=1
+var(42)=80
+
+[state ]
+type=varset
+trigger1=1
+var(43)=38
+
+[state ]
+type=varset
+trigger1=1
+var(44)=20
+
+[state ]
+type=varset
+trigger1=1
+var(45)=26
+
+[state ]
+type=varset
+trigger1=1
+var(46)=16
+
+[state ]
+type=varset
+trigger1=1
+var(47)=76
+
+[state ]
+type=varset
+trigger1=1
+var(48)=3
+
+[state ]
+type=varset
+trigger1=1
 fvar(0)=20
 
 [state ]
@@ -8333,29 +8385,17 @@ type=varset
 trigger1=1
 fvar(19)=4
 
-;; 根元の初動は短い光球を左右へ強く飛ばし、フレームごとに勢いを落とす
-
-[state ]
-type=varset
-trigger1=1
-var(18)=3
-
-[state ]
-type=varset
-trigger1=1
-fvar(29)=4
-
 ;; 伸長の8標本：高さ、先端の発出数、根元の発出数
 
 [state ]
 type=varset
 trigger1=1
-fvar(20)=0.25
+fvar(20)=0.15
 
 [state ]
 type=varset
 trigger1=1
-fvar(21)=0.5
+fvar(21)=0.43
 
 [state ]
 type=varset
@@ -8430,17 +8470,17 @@ var(27)=0
 [state ]
 type=varset
 trigger1=1
-var(28)=36
+var(28)=12
 
 [state ]
 type=varset
 trigger1=1
-var(29)=18
+var(29)=12
 
 [state ]
 type=varset
 trigger1=1
-var(30)=6
+var(30)=36
 
 [state ]
 type=varset
@@ -8592,6 +8632,51 @@ type=varset
 trigger1=sysvar(2)>=var(16)
 fvar(33)=0
 
+;; 楕円の上端を柱に少し重ね、根元から先端まで輪郭をつなぐ
+
+[state ]
+type=varset
+trigger1=1
+fvar(29)=0
+
+[state ]
+type=varset
+trigger1=sysvar(2)<var(19)
+trigger1=sysvar(2)<var(0)
+fvar(29)=var(44+sysvar(2))-var(48)
+
+[state ]
+type=explod
+trigger1=fvar(29)>0
+anim=var(18)
+postype=p1
+pos=0,floor(fvar(16)-var(44+sysvar(2))*(0.5-1.0/var(47)))
+bindtime=1
+removetime=1
+scale=var(41+sysvar(2))*1.0/var(47),var(44+sysvar(2))*1.0/var(47)
+sprpriority=var(5)
+ownpal=1
+trans=addalpha
+alpha=256,0
+pausemovetime=99990000000
+supermovetime=99990000000
+
+[state ]
+type=explod
+trigger1=fvar(29)>0
+anim=var(18)
+postype=p1
+pos=0,floor(fvar(16)-var(44+sysvar(2))*(0.5-1.0/var(47)))
+bindtime=1
+removetime=1
+scale=var(41+sysvar(2))*1.0/var(47),var(44+sysvar(2))*1.0/var(47)
+sprpriority=var(6)
+ownpal=1
+trans=addalpha
+alpha=var(7),256-var(7)
+pausemovetime=99990000000
+supermovetime=99990000000
+
 [state ]
 type=helper
 trigger1=!sysvar(2)
@@ -8700,11 +8785,6 @@ var(38)=var(28+var(36))
 [state ]
 type=varset
 trigger1=1
-var(40)=var(18)-sysvar(2)
-
-[state ]
-type=varset
-trigger1=1
 var(39)=0
 
 [state ]
@@ -8782,7 +8862,7 @@ fvar(39)=var(3)*(fvar(17)+(fvar(18)-fvar(17))*random/999.0)
 [state ]
 type=varset
 trigger1=var(39)<var(38)
-fvar(28)=ifelse(fvar(34)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35)+fvar(29)*ifelse(var(40)>0,var(40),0))
+fvar(28)=ifelse(fvar(34)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35))
 
 [state ]
 type=explod
@@ -8795,7 +8875,7 @@ bindtime=1
 vel=fvar(28),-fvar(38)
 accel=-fvar(28)*random/(999.0*var(3)),fvar(38)/fvar(39)
 scale=fvar(10)+(fvar(11)-fvar(10))*fvar(36),fvar(10)+(fvar(11)-fvar(10))*fvar(36)
-removetime=ifelse(var(40)>0,var(40),var(3))
+removetime=var(3)
 sprpriority=var(6)
 ownpal=1
 trans=add
@@ -8940,7 +9020,7 @@ movetype=I
 physics=N
 ctrl=0
 
-;; 突進衝撃波と同じ正方形Actionを各面のHelper自身に描く
+;; 根元が膨らむ間は柱の下端を楕円に合わせる
 
 [state ]
 type=changeanim
@@ -8968,13 +9048,13 @@ type=bindtoparent
 trigger1=1
 time=1
 facing=1
-pos=0,(parent,fvar(16))-(parent,fvar(32))/2
+pos=0,(parent,fvar(16))-((parent,fvar(32))+(parent,fvar(29)))/2
 
 [state ]
 type=angledraw
 trigger1=1
 value=0
-scale=(parent,fvar(33))/fvar(0),(parent,fvar(32))/fvar(0)
+scale=(parent,fvar(33))/fvar(0),((parent,fvar(32))-(parent,fvar(29)))/fvar(0)
 
 [state ]
 type=sprpriority
