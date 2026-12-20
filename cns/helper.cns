@@ -2175,6 +2175,11 @@ var(18)=0
 [state ]
 type=varset
 trigger1=1
+var(19)=1
+
+[state ]
+type=varset
+trigger1=1
 fvar(0)=0
 
 [state ]
@@ -2324,6 +2329,11 @@ var(17)=360
 type=varset
 trigger1=1
 var(18)=0
+
+[state ]
+type=varset
+trigger1=1
+var(19)=1
 
 [state ]
 type=varset
@@ -2793,6 +2803,101 @@ type=changestate
 trigger1=1
 value=500990
 
+;; 鬼火の吸引を囲む前後の円弧
+
+[statedef 500061]
+type=a
+movetype=I
+physics=N
+ctrl=0
+
+[state ]
+type=varset
+trigger1=1
+var(3)=1
+
+[state ]
+type=selfstate
+trigger1=1
+value=500060
+
+[statedef 500060]
+type=a
+movetype=I
+physics=N
+ctrl=0
+velset=0,0
+
+[state ]
+type=changeanim
+trigger1=1
+value=500000+var(3)
+
+[state ]
+type=varset
+trigger1=1
+var(1)=(parent,var(2))
+
+[state ]
+type=varset
+trigger1=1
+var(2)=var(1)-1
+
+[state ]
+type=varset
+trigger1=1
+var(4)=ifelse(var(3),5,-2)
+
+[state ]
+type=varset
+trigger1=1
+var(10)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(11)=65536
+
+[state ]
+type=varset
+trigger1=1
+var(12)=25173
+
+[state ]
+type=varset
+trigger1=1
+var(13)=13849
+
+[state ]
+type=varset
+trigger1=1
+var(17)=360
+
+[state ]
+type=varset
+trigger1=1
+fvar(1)=0.16
+
+[state ]
+type=varset
+trigger1=1
+fvar(2)=0.07
+
+[state ]
+type=varset
+trigger1=1
+fvar(3)=0.004
+
+[state ]
+type=varset
+trigger1=1
+fvar(4)=0.002
+
+[state ]
+type=selfstate
+trigger1=1
+value=500990
+
 [statedef 500990]
 type=a
 movetype=I
@@ -3039,13 +3144,14 @@ velset=0,0
 
 [state ]
 type=bindtoparent
-trigger1=1
+trigger1=var(19)
 time=1
 pos=0,0
 
 [state ]
 type=afterimage
 trigger1=!sysvar(2)
+trigger1=var(6)>0
 time=var(6)
 length=var(7)
 timegap=var(8)
@@ -3061,7 +3167,7 @@ palmul=1,1,1
 [state ]
 type=varset
 trigger1=1
-fvar(5)=(1-cos(pi*sysvar(2)/var(1)))/2.0
+fvar(5)=(1-cos(pi*sysvar(2)/var(2)))/2.0
 
 [state ]
 type=varset
@@ -8440,6 +8546,31 @@ var(0)=6
 [state ]
 type=varset
 trigger1=1
+var(1)=15
+
+[state ]
+type=varset
+trigger1=1
+var(2)=8
+
+[state ]
+type=varset
+trigger1=1
+var(3)=var(0)
+
+[state ]
+type=varset
+trigger1=1
+var(4)=15
+
+[state ]
+type=varset
+trigger1=1
+var(5)=9
+
+[state ]
+type=varset
+trigger1=1
 sysvar(0)=8192
 
 [state ]
@@ -8455,7 +8586,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=0
+sysvar(3)=var(1)+var(2)-1
 
 [state ]
 type=varset
@@ -8530,7 +8661,7 @@ var(6)=200
 [state ]
 type=varset
 trigger1=1
-fvar(3)=frontedgedist
+fvar(3)=(parent,frontedgedist)
 
 [state ]
 type=varset
@@ -8540,7 +8671,7 @@ fvar(3)=var(6)
 [state ]
 type=varset
 trigger1=1
-fvar(1)=pos x
+fvar(1)=(parent,pos x)
 
 [state ]
 type=varset
@@ -8550,22 +8681,59 @@ fvar(2)=facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.0,ifels
 [state ]
 type=varset
 trigger1=1
-fvar(5)=ifelse(pos y<0,pos y,0)
+var(10)=(parent,var(1))
 
 [state ]
 type=varset
 trigger1=1
-fvar(6)=-fvar(5)*(0.06+0.04*random/999.0)
+var(11)=(parent,var(2))
 
 [state ]
 type=varset
 trigger1=1
-fvar(7)=random*2*pi/1000.0
+var(12)=var(10)+var(11)
 
 [state ]
 type=varset
 trigger1=1
-fvar(8)=0.70
+fvar(5)=ifelse((parent,pos y)<0,(parent,pos y),0)
+
+[state ]
+type=varset
+trigger1=1
+fvar(10)=pos x-fvar(1)
+
+[state ]
+type=varset
+trigger1=1
+fvar(11)=pos y-fvar(5)
+
+;; 螺旋の始点と終点を着地座標に合わせる
+
+[state ]
+type=varset
+trigger1=1
+fvar(6)=(-70+6*random/999.0)*pi/180.0
+
+[state ]
+type=varset
+trigger1=1
+fvar(7)=(-12+10*random/999.0)*pi/180.0-fvar(6)
+
+[state ]
+type=varset
+trigger1=1
+fvar(8)=1.61803398875**(2*fvar(7)/pi)
+
+[state ]
+type=varset
+trigger1=1
+fvar(13)=fvar(8)*cos(fvar(6)+fvar(7))-cos(fvar(6))
+
+[state ]
+type=varset
+trigger1=1
+fvar(14)=fvar(8)*sin(fvar(6)+fvar(7))-sin(fvar(6))
 
 [state ]
 type=varset
@@ -8585,7 +8753,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(0)-1
+sysvar(3)=var(12)+var(0)-1
 
 [state ]
 type=varset
@@ -9819,12 +9987,45 @@ flag2=noshadow
 [state ]
 type=helper
 trigger1=roundstate=2
+trigger1=sysvar(2)=var(1)
+name="light_pillar_wisp_ring_back"
+id=500060
+stateno=500060
+helpertype=normal
+postype=p1
+pos=0,0
+facing=1
+keyctrl=0
+ownpal=1
+pausemovetime=99990000000
+supermovetime=99990000000
+
+[state ]
+type=helper
+trigger1=roundstate=2
+trigger1=sysvar(2)=var(1)
+name="light_pillar_wisp_ring_front"
+id=500061
+stateno=500061
+helpertype=normal
+postype=p1
+pos=0,0
+facing=1
+keyctrl=0
+ownpal=1
+pausemovetime=99990000000
+supermovetime=99990000000
+
+[state ]
+type=helper
+trigger1=roundstate=2
+trigger1=!sysvar(2)
 trigger1=var(0)>0
 name="light_pillar_wisp"
 id=511004
 stateno=511004
 helpertype=normal
-pos=0,0
+pos=var(4)*cos(2*pi*var(0)/var(3)),var(5)*sin(2*pi*var(0)/var(3))
 postype=p1
 facing=1
 keyctrl=0
@@ -9836,17 +10037,14 @@ supermovetime=99990000000
 
 [state ]
 type=varadd
+trigger1=!sysvar(2)
 trigger1=var(0)>0
 var(0)=-1
 
 [state ]
-type=varset
-trigger1=!var(0)
-sysvar(1)=sysvar(1)|2
-
-[state ]
 type=selfstate
 trigger1=roundstate=2
+trigger1=!sysvar(2)
 trigger1=var(0)>0
 value=stateno
 persistent=256
@@ -9893,7 +10091,7 @@ alpha=var(1),var(2)
 
 [state ]
 type=helper
-trigger1=sysvar(2)=var(5)
+trigger1=sysvar(2)=var(12)+var(5)
 name="falling_ball_fibonacci_light"
 id=var(4)
 stateno=var(4)
@@ -9906,38 +10104,47 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
-;; 浮遊中は軌道を揺らし、最後に床へ降ろす
+;; 静止後、円弧と同じ補間で中心へ集まる
 
 [state ]
 type=varset
-trigger1=1
-fvar(4)=(sysvar(2)+1)*1.0/var(0)
+trigger1=sysvar(2)<var(10)
+fvar(12)=1
 
 [state ]
 type=varset
-trigger1=sysvar(2)<var(8)
-fvar(3)=(sysvar(2)+1)*1.0/var(8)
-
-[state ]
-type=varset
-trigger1=sysvar(2)<var(8)
-fvar(9)=fvar(5)*(1-(1-fvar(8))*fvar(3)*fvar(3)*(3-2*fvar(3)))+fvar(6)*sin(2*pi*fvar(3)+fvar(7))*sin(pi*fvar(3))*sin(pi*fvar(3))
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(8)
-fvar(3)=(sysvar(2)+1-var(8))*1.0/var(9)
-
-[state ]
-type=varset
-trigger1=sysvar(2)>=var(8)
-fvar(9)=fvar(5)*fvar(8)*(1-fvar(3)*fvar(3))
+trigger1=sysvar(2)>=var(10)
+trigger1=sysvar(2)<var(12)
+fvar(12)=(1+cos(pi*(sysvar(2)-var(10))/(var(11)-1)))/2.0
 
 [state ]
 type=posset
-trigger1=1
-x=fvar(1)+fvar(2)*fvar(4)
-y=fvar(9)
+trigger1=sysvar(2)<var(12)
+x=fvar(1)+fvar(10)*fvar(12)
+y=fvar(5)+fvar(11)*fvar(12)
+
+;; 四分の一回転ごとに半径が黄金比で増す
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(12)
+fvar(3)=(sysvar(2)-var(12)+1)*1.0/var(0)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(12)
+fvar(4)=fvar(7)*fvar(3)*fvar(3)*(2-fvar(3))
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(12)
+fvar(9)=1.61803398875**(2*fvar(4)/pi)
+
+[state ]
+type=posset
+trigger1=sysvar(2)>=var(12)
+x=fvar(1)+fvar(2)*(fvar(9)*cos(fvar(6)+fvar(4))-cos(fvar(6)))/fvar(13)
+y=ifelse(sysvar(2)<sysvar(3),fvar(5)*(1-(fvar(9)*sin(fvar(6)+fvar(4))-sin(fvar(6)))/fvar(14)),0)
 
 [state ]
 type=projectile
