@@ -5911,6 +5911,46 @@ type=selfstate
 trigger1=1
 value=504990
 
+[statedef 504060]
+type=a
+movetype=I
+physics=N
+ctrl=0
+anim=505000
+velset=0,0
+
+;; 重力球の命中フラッシュ
+
+[state ]
+type=varset
+trigger1=1
+var(1)=6
+
+[state ]
+type=varset
+trigger1=1
+var(5)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(31)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(43)=1
+
+[state ]
+type=varset
+trigger1=1
+var(44)=1
+
+[state ]
+type=selfstate
+trigger1=1
+value=504990
+
 [statedef 504990]
 type=a
 movetype=I
@@ -5935,7 +5975,7 @@ sysvar(3)=ifelse(var(36)>0,-1,var(1)-1)
 [state ]
 type=varset
 trigger1=1
-sysvar(4)=0
+sysvar(4)=var(44)
 
 [state ]
 type=varset
@@ -6123,8 +6163,15 @@ var(32)=0
 [state ]
 type=varset
 trigger1=var(31)>0
+trigger1=!var(43)
 trigger1=sysvar(2)<var(31)
 var(32)=floor(128*(1-cos(2*pi*sysvar(2)/var(31)))+0.5)
+
+[state ]
+type=varset
+trigger1=var(43)
+trigger1=sysvar(2)<var(31)
+var(32)=floor(128*(1+cos(pi*sysvar(2)/(var(31)-1)))+0.5)
 
 [state ]
 type=trans
@@ -11102,6 +11149,7 @@ sysvar(1)=sysvar(1)|2
 [state ]
 type=varset
 trigger1=roundstate!=2
+trigger1=(roundstate!=3)||!sysvar(4)
 sysvar(1)=sysvar(1)|2
 
 [state ]

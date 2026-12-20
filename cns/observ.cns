@@ -174,6 +174,34 @@ text="time: %d\npos y: %f"
 params=time,pos y
 ignorehitpause=1
 
+;; 重力球のProjectileが命中した瞬間に白く光らせる。
+
+[state ]
+type=helper
+triggerall=!ishelper
+triggerall=roundstate=[2,3]
+trigger1=projhittime(512001)=[0,1]
+trigger1=!var(21)
+trigger1=!numhelper(504060)
+name="gravity_sphere_hit_flash"
+id=504060
+stateno=504060
+helpertype=normal
+postype=p1
+pos=0,0
+facing=1
+keyctrl=0
+ownpal=1
+pausemovetime=99990000000
+supermovetime=99990000000
+ignorehitpause=1
+
+[state ]
+type=varset
+trigger1=!ishelper
+var(21)=(projhittime(512001)=[0,1])
+ignorehitpause=1
+
 ;; 地面隣接浮遊時の足元波紋
 
 [state ]
