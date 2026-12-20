@@ -238,16 +238,15 @@ trigger3=stateno!=[60,61]
 id=31001
 ignorehitpause=1
 
-;; 前面と背面の再表示間隔を個別に抽選する。
+;; 各面の再表示待ちと、出現同士の間隔を管理する。
 
 [state ]
 type=varset
 triggerall=!ishelper
 triggerall=roundstate=2
-trigger1=var(18)=0
-trigger2=var(18)=-1
-trigger2=!numexplod(31000)
-var(18)=var(0)+ifelse(var(18)=-1,70,0)+random%31
+trigger1=var(18)=-1
+trigger1=!numexplod(31000)
+var(18)=var(0)+70
 ignorehitpause=1
 
 [state ]
@@ -256,9 +255,9 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(18)>0
+triggerall=var(18)>=0
 triggerall=var(0)>=var(18)
-triggerall=(var(0)%2)=0
+triggerall=var(0)>=var(20)
 trigger1=!numexplod(31000)
 fvar(30)=random*2*pi/1000.0
 
@@ -268,9 +267,9 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(18)>0
+triggerall=var(18)>=0
 triggerall=var(0)>=var(18)
-triggerall=(var(0)%2)=0
+triggerall=var(0)>=var(20)
 trigger1=!numexplod(31000)
 anim=31000
 id=31000
@@ -286,6 +285,14 @@ ownpal=1
 [state ]
 type=varset
 triggerall=!ishelper
+trigger1=var(18)>=0
+trigger1=numexplod(31000)>0
+var(20)=var(0)+24
+ignorehitpause=1
+
+[state ]
+type=varset
+triggerall=!ishelper
 trigger1=numexplod(31000)>0
 var(18)=-1
 ignorehitpause=1
@@ -294,10 +301,9 @@ ignorehitpause=1
 type=varset
 triggerall=!ishelper
 triggerall=roundstate=2
-trigger1=var(19)=0
-trigger2=var(19)=-1
-trigger2=!numexplod(31001)
-var(19)=var(0)+ifelse(var(19)=-1,70,0)+random%31
+trigger1=var(19)=-1
+trigger1=!numexplod(31001)
+var(19)=var(0)+70
 ignorehitpause=1
 
 [state ]
@@ -306,9 +312,9 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(19)>0
+triggerall=var(19)>=0
 triggerall=var(0)>=var(19)
-triggerall=(var(0)%2)=1
+triggerall=var(0)>=var(20)
 trigger1=!numexplod(31001)
 fvar(30)=random*2*pi/1000.0
 
@@ -318,9 +324,9 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(19)>0
+triggerall=var(19)>=0
 triggerall=var(0)>=var(19)
-triggerall=(var(0)%2)=1
+triggerall=var(0)>=var(20)
 trigger1=!numexplod(31001)
 anim=31000
 id=31001
@@ -332,6 +338,14 @@ removetime=40
 scale=0.04,0.04
 sprpriority=-3
 ownpal=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+trigger1=var(19)>=0
+trigger1=numexplod(31001)>0
+var(20)=var(0)+24
+ignorehitpause=1
 
 [state ]
 type=varset
