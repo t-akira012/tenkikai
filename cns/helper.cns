@@ -9213,7 +9213,7 @@ type=assertspecial
 trigger1=1
 flag=noshadow
 
-;; 半幅からの縮小に合わせ、柱の全高ぶん上へ抜く
+;; 縮小中に柱の全高の1/3だけ上昇
 
 [state ]
 type=varset
@@ -9223,7 +9223,7 @@ fvar(1)=0
 [state ]
 type=varset
 trigger1=(parent,sysvar(2))>=(parent,var(17))+(parent,var(0))+(parent,var(1))
-fvar(1)=(parent,fvar(32))*(1-2*(parent,fvar(33))/(parent,fvar(0)))
+fvar(1)=(parent,fvar(32))*(1-2*(parent,fvar(33))/(parent,fvar(0)))/3
 
 [state ]
 type=bindtoparent
