@@ -2881,22 +2881,22 @@ var(20)=1
 [state ]
 type=varset
 trigger1=1
-fvar(1)=1.96
+fvar(1)=0.84
 
 [state ]
 type=varset
 trigger1=1
-fvar(2)=1.12
+fvar(2)=0.48
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=0.056
+fvar(3)=0.024
 
 [state ]
 type=varset
 trigger1=1
-fvar(4)=0.028
+fvar(4)=0.012
 
 [state ]
 type=varset
@@ -8567,12 +8567,12 @@ var(0)=6
 [state ]
 type=varset
 trigger1=1
-var(1)=15
+var(2)=20
 
 [state ]
 type=varset
 trigger1=1
-var(2)=8
+var(1)=var(2)+7
 
 [state ]
 type=varset
