@@ -8451,22 +8451,37 @@ var(2)=256
 [state ]
 type=varset
 trigger1=1
+var(3)=12
+
+[state ]
+type=varset
+trigger1=1
 fvar(0)=0.40
 
 [state ]
 type=varset
 trigger1=1
-fvar(1)=0.44
+fvar(1)=0.22
 
 [state ]
 type=varset
 trigger1=1
-fvar(2)=ifelse(random<500,-1,1)*(0.8+(3.0-0.8)*random/999.0)
+fvar(2)=ifelse(random<500,-1,1)*(0.8+(3.0-0.8)*random/999.0)/3
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=-4-(7.0-4)*random/999.0
+fvar(3)=4+(7.0-4)*random/999.0
+
+[state ]
+type=varset
+trigger1=1
+fvar(4)=0
+
+[state ]
+type=varset
+trigger1=1
+fvar(5)=pos y
 
 [state ]
 type=varset
@@ -9724,7 +9739,7 @@ type=changestate
 trigger1=1
 value=599900
 
-;; 球の軌道と床の交点で光柱を発出
+;; 浮遊の後に床へ降り、着地点で光柱を発出
 
 [statedef 511940]
 type=a
@@ -9760,22 +9775,38 @@ trans=addalpha
 alpha=var(1),var(2)
 
 [state ]
+type=posset
+trigger1=sysvar(2)<var(3)
+x=pos x+fvar(2)*(1+0.5*cos(2*pi*(sysvar(2)+1)/var(3)))
+y=fvar(5)-fvar(3)*(1-cos(2*pi*(sysvar(2)+1)/var(3)))/2
+
+[state ]
+type=changestate
+trigger1=sysvar(2)<var(3)
+value=599900
+
+[state ]
+type=varadd
+trigger1=1
+fvar(4)=fvar(1)
+
+[state ]
 type=varset
 trigger1=1
-fvar(4)=1
+fvar(6)=1
 
 [state ]
 type=varset
 trigger1=pos y<0
-trigger1=fvar(3)>0
-trigger1=pos y+fvar(3)>=0
-fvar(4)=-(pos y)/fvar(3)
+trigger1=fvar(4)>0
+trigger1=pos y+fvar(4)>=0
+fvar(6)=-(pos y)/fvar(4)
 
 [state ]
 type=posset
 trigger1=1
-x=pos x+fvar(2)*fvar(4)
-y=ifelse(pos y+fvar(3)>=0,0,pos y+fvar(3))
+x=pos x+fvar(2)*fvar(6)
+y=ifelse(pos y+fvar(4)>=0,0,pos y+fvar(4))
 
 [state ]
 type=helper
@@ -9799,11 +9830,6 @@ supermovetime=99990000000
 type=varset
 trigger1=pos y>=0
 sysvar(1)=sysvar(1)|2
-
-[state ]
-type=varadd
-trigger1=pos y<0
-fvar(3)=fvar(1)
 
 [state ]
 type=changestate
