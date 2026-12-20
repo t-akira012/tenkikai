@@ -5,6 +5,7 @@
 - 技分類：超必殺技
 - StateDef：`3000`（導入）、`3001`（本編）
 - 入力：`22+START`（`D,D,s`、30tick受付）
+- 発動条件・消費Power：3ゲージ（`3000`）
 
 ## ユーザー要求
 
@@ -32,4 +33,4 @@
 
 ## 実装対応
 
-StateDef `-1` は入力bit 20からStateDef `3000`へ遷移する。StateDef `3000` は[背景色変更Helper](../design/effect/004-background-color.md)を生成して `SuperPause` を開始する。停止中は本体の位置と操作を固定し、フラッシュのピークで空表示Action `301` に切り替える。同じピークでHelperがアイキャッチSprite `30000,0` を使うAction `30000` のExplodを生成する。`the_controller` の全体非表示フラグは切り替え時から本編のStateDef `3001` 終了まで頭部、Aura、残像にも適用する。
+StateDef `-1` は入力bit 20が有効でPowerが `3000` 以上の場合にStateDef `3000`へ遷移する。StateDef `3000` は[背景色変更Helper](../design/effect/004-background-color.md)を生成し、`SuperPause` 開始時にPowerを `3000` 消費する。停止中は本体の位置と操作を固定し、フラッシュのピークで空表示Action `301` に切り替える。同じピークでHelperがアイキャッチSprite `30000,0` を使うAction `30000` のExplodを生成する。`the_controller` の全体非表示フラグは切り替え時から本編のStateDef `3001` 終了まで頭部、Aura、残像にも適用する。

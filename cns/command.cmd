@@ -269,6 +269,7 @@ var(2)=var(2)|524288
 type=changestate
 value=3000
 triggerall=roundstate=2
+triggerall=power>=3000
 triggerall=(var(2)&1048576)!=0
 trigger1=(var(2)&-2147483648)!=0
 trigger2=(var(2)&-2147483648)=0
