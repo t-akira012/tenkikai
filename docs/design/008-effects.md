@@ -37,6 +37,7 @@ CNS上のStateDef、Controller、Trigger、変数、ルーティングなどの�
 - [三次元巡回移動](effect/009-three-dimensional-orbit.md)：任意のHelperをRoot周囲の楕円へ巡回させ、奥行きに応じた描画優先順位の切替、角速度・軌道半径の時間変化および慣性射出を共通化する
 - [分岐電撃](effect/010-branching-electricity.md)：本体から全方位へ折れ曲がりながら枝分かれする電撃を、短い発出期間と長い残存期間で描く
 - [光柱](effect/011-light-pillar.md)：技ごとに指定した地面位置から細い光の柱を突き上げ、先端から上方へ噴き出す光球と地面付近へ散る光球を伴う汎用エフェクト
+- [浮遊文字](effect/012-floating-text.md) は立ち・通常浮遊中のキャラの周囲に短時間表示する。
 
 ## 番号空間
 

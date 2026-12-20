@@ -214,6 +214,40 @@ pausemovetime=99990000000
 supermovetime=99990000000
 ignorehitpause=1
 
+;; 立ち・通常浮遊中の文字
+
+[state ]
+type=removeexplod
+triggerall=!ishelper
+triggerall=numexplod(31000)>0
+trigger1=roundstate!=2
+trigger2=movetype!=I
+trigger3=stateno!=0
+trigger3=stateno!=[60,61]
+id=31000
+ignorehitpause=1
+
+[state ]
+type=explod
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=movetype=I
+triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=numexplod(31000)<2
+trigger1=!numexplod(31000)
+trigger2=!(var(0)%10)
+anim=31000
+id=31000
+postype=p1
+pos=15*cos((var(0)%80)*3*pi/40)*facing,-55+15*sin((var(0)%80)*3*pi/40)
+facing=facing
+bindtime=1
+vel=vel x*facing,vel y-0.45
+removetime=20
+scale=0.08,0.08
+sprpriority=3
+ownpal=1
+
 [statedef -3]
 
 ;; 接地許可フラグ
