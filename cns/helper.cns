@@ -8153,12 +8153,12 @@ var(0)=60
 [state ]
 type=varset
 trigger1=1
-var(1)=80
+var(1)=60
 
 [state ]
 type=varset
 trigger1=1
-var(2)=8
+var(2)=12
 
 [state ]
 type=varset
