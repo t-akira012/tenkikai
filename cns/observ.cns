@@ -273,14 +273,23 @@ triggerall=var(0)>=var(20)
 trigger1=!numexplod(31000)
 anim=31000
 id=31000
-postype=p1
-pos=25*cos(fvar(30))*facing,-55+25*sin(fvar(30))
-facing=facing
+postype=left
+pos=screenpos x+25*cos(fvar(30)),screenpos y-55+25*sin(fvar(30))
+facing=1
 bindtime=1
 removetime=40
 scale=0.04,0.04
 sprpriority=3
 ownpal=1
+
+[state ]
+type=modifyexplod
+triggerall=!ishelper
+trigger1=numexplod(31000)>0
+id=31000
+pos=screenpos x+25*cos(fvar(30)),screenpos y-55+25*sin(fvar(30))
+bindtime=1
+ignorehitpause=1
 
 [state ]
 type=varset
@@ -316,7 +325,7 @@ triggerall=var(19)>=0
 triggerall=var(0)>=var(19)
 triggerall=var(0)>=var(20)
 trigger1=!numexplod(31001)
-fvar(30)=random*2*pi/1000.0
+fvar(31)=random*2*pi/1000.0
 
 [state ]
 type=explod
@@ -330,14 +339,23 @@ triggerall=var(0)>=var(20)
 trigger1=!numexplod(31001)
 anim=31000
 id=31001
-postype=p1
-pos=25*cos(fvar(30))*facing,-55+25*sin(fvar(30))
-facing=facing
+postype=left
+pos=screenpos x+25*cos(fvar(31)),screenpos y-55+25*sin(fvar(31))
+facing=1
 bindtime=1
 removetime=40
 scale=0.04,0.04
 sprpriority=-3
 ownpal=1
+
+[state ]
+type=modifyexplod
+triggerall=!ishelper
+trigger1=numexplod(31001)>0
+id=31001
+pos=screenpos x+25*cos(fvar(31)),screenpos y-55+25*sin(fvar(31))
+bindtime=1
+ignorehitpause=1
 
 [state ]
 type=varset
