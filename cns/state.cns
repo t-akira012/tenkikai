@@ -1216,14 +1216,11 @@ value=301
 
 [statedef 191]
 type=s
+movetype=I
+physics=N
 ctrl=0
-anim=190
+anim=301
 velset=0,0
-
-[state ]
-type=changeanim
-trigger1=RoundState=0
-value=190
 
 [state ]
 type=assertspecial
@@ -1231,42 +1228,51 @@ trigger1=1
 flag=Intro
 
 [state ]
+type=varset
+trigger1=1
+var(11)=var(0)+2
+
+[state ]
+type=varset
+trigger1=1
+var(12)=var(0)+2
+
+[state ]
 type=changestate
-trigger1=AnimTime=0
+trigger1=roundstate>=1
+trigger1=time>=8
+value=192
+
+;-------------------------------------------------
+
+[statedef 192]
+type=s
+movetype=I
+physics=N
+ctrl=0
+anim=0
+velset=0,0
+
+[state ]
+type=assertspecial
+trigger1=1
+flag=Intro
+
+[state ]
+type=varset
+trigger1=1
+var(11)=var(0)+2
+
+[state ]
+type=varset
+trigger1=1
+var(12)=var(0)+2
+
+[state ]
+type=changestate
+trigger1=time>=16
 value=0
-
-[state ]
-type=explod
-trigger1=RoundState!=0
-persistent=0
-anim=191
-postype=p1
-pos=260,-90
-velocity=-4.2,-7
-accel=0, .32
-removetime=48
-
-[state ]
-type=explod
-trigger1=AnimElemTime(7)=1
-anim=192
-postype=p1
-pos=60,-70
-velocity=2,-4
-accel=0, .32
-removetime=35
-
-[state ]
-type=playsnd
-trigger1=AnimElem=7
-value=F5,2
-volume=-40
-
-[state ]
-type=playsnd
-trigger1=AnimElemTime(7)=3
-value=F5,3
-volume=-80
+ctrl=1
 
 ;-------------------------------------------------
 

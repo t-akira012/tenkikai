@@ -133,6 +133,9 @@ ignorehitpause=1
 type=varset
 trigger1=(root,stateno=102)||(root,stateno=107)||(root,stateno=301)||(root,stateno=1303)||(root,stateno=1305)||((root,stateno=181)&&(root,time>=8))
 trigger2=root,stateno=3001
+trigger3=root,stateno=[190,191]
+trigger4=root,stateno=192
+trigger4=root,time<1
 var(22)=var(22)|256
 ignorehitpause=1
 
@@ -662,8 +665,9 @@ ignorehitpause=1
 
 [state ]
 type=varset
+triggerall=root,time=1
 trigger1=root,stateno=302
-trigger1=root,time=1
+trigger2=root,stateno=192
 var(9)=(var(9)&-8388608)+(16*512)+(1*262144)
 ignorehitpause=1
 

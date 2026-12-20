@@ -180,6 +180,9 @@ ignorehitpause=1
 type=helper
 triggerall=!ishelper
 triggerall=stateno!=[3000,3001]
+triggerall=roundstate>0
+triggerall=stateno!=[190,191]
+triggerall=(stateno!=192)||(time>=1)
 triggerall=pos y>=-20
 triggerall=abs(vel x)<1
 trigger1=!(var(0)%24)
@@ -200,6 +203,9 @@ ignorehitpause=1
 type=helper
 triggerall=!ishelper
 triggerall=stateno!=[3000,3001]
+triggerall=roundstate>0
+triggerall=stateno!=[190,191]
+triggerall=(stateno!=192)||(time>=1)
 triggerall=pos y>=-20
 triggerall=abs(vel x)<1
 trigger1=!(var(0)%24)

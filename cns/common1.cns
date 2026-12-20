@@ -616,13 +616,11 @@ time=1
 
 [statedef 190]
 type=s
+movetype=I
+physics=N
 ctrl=0
+anim=301
 velset=0,0
-
-[state ]
-type=changeanim
-trigger1=SelfAnimExist(190)
-value=190
 
 [state ]
 type=changestate
