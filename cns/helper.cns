@@ -8333,6 +8333,18 @@ type=varset
 trigger1=1
 fvar(19)=4
 
+;; 根元の初動は短い光球を左右へ強く飛ばし、フレームごとに勢いを落とす
+
+[state ]
+type=varset
+trigger1=1
+var(18)=3
+
+[state ]
+type=varset
+trigger1=1
+fvar(29)=4
+
 ;; 伸長の8標本：高さ、先端の発出数、根元の発出数
 
 [state ]
@@ -8418,17 +8430,17 @@ var(27)=0
 [state ]
 type=varset
 trigger1=1
-var(28)=12
+var(28)=36
 
 [state ]
 type=varset
 trigger1=1
-var(29)=12
+var(29)=18
 
 [state ]
 type=varset
 trigger1=1
-var(30)=36
+var(30)=6
 
 [state ]
 type=varset
@@ -8688,6 +8700,11 @@ var(38)=var(28+var(36))
 [state ]
 type=varset
 trigger1=1
+var(40)=var(18)-sysvar(2)
+
+[state ]
+type=varset
+trigger1=1
 var(39)=0
 
 [state ]
@@ -8765,7 +8782,7 @@ fvar(39)=var(3)*(fvar(17)+(fvar(18)-fvar(17))*random/999.0)
 [state ]
 type=varset
 trigger1=var(39)<var(38)
-fvar(28)=ifelse(fvar(34)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35))
+fvar(28)=ifelse(fvar(34)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35)+fvar(29)*ifelse(var(40)>0,var(40),0))
 
 [state ]
 type=explod
@@ -8778,7 +8795,7 @@ bindtime=1
 vel=fvar(28),-fvar(38)
 accel=-fvar(28)*random/(999.0*var(3)),fvar(38)/fvar(39)
 scale=fvar(10)+(fvar(11)-fvar(10))*fvar(36),fvar(10)+(fvar(11)-fvar(10))*fvar(36)
-removetime=var(3)
+removetime=ifelse(var(40)>0,var(40),var(3))
 sprpriority=var(6)
 ownpal=1
 trans=add
