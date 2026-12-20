@@ -8145,12 +8145,12 @@ type=posset
 trigger1=1
 y=0
 
-;; 伸長・縮小時間、光球寿命、素材と表示順
+;; 加速・縮小時間、光球寿命、素材と表示順
 
 [state ]
 type=varset
 trigger1=1
-var(0)=30
+var(0)=3
 
 [state ]
 type=varset
@@ -8573,15 +8573,17 @@ type=varset
 trigger1=1
 var(35)=1
 
-[state ]
-type=varset
-trigger1=1
-var(16)=var(0)+var(1)
+;; 加速前の時間と柱全体の表示時間
 
 [state ]
 type=varset
 trigger1=1
-var(17)=var(0)+ifelse(var(2)>var(3),var(2),var(3))
+var(17)=5
+
+[state ]
+type=varset
+trigger1=1
+var(16)=var(17)+var(0)+var(1)
 
 [state ]
 type=changestate
@@ -8612,7 +8614,12 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=ifelse(var(16)>var(17),var(16),var(17))-1
+sysvar(3)=var(17)+var(0)+ifelse(var(2)>var(3),var(2),var(3))-1
+
+[state ]
+type=varset
+trigger1=sysvar(3)<var(16)-1
+sysvar(3)=var(16)-1
 
 [state ]
 type=varset
@@ -8651,12 +8658,17 @@ type=posset
 trigger1=1
 y=0
 
-;; 地面を起点とした高さと幅。終了時は幅ゼロ
+;; 伸長標本の前半は加速前、後半は加速時間に割り当てる
 
 [state ]
 type=varset
 trigger1=1
-fvar(30)=(sysvar(2)+1)*8.0/var(0)
+fvar(30)=(sysvar(2)+1)*4.0/var(17)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(17)
+fvar(30)=4+(sysvar(2)+1-var(17))*4.0/var(0)
 
 [state ]
 type=varset
@@ -8690,7 +8702,7 @@ fvar(33)=fvar(0)
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(0)
+trigger1=sysvar(2)>=var(17)+var(0)
 fvar(33)=fvar(0)*(var(16)-sysvar(2)-1)/var(1)
 
 [state ]
@@ -8708,7 +8720,7 @@ fvar(29)=0
 [state ]
 type=varset
 trigger1=var(36)<var(19)
-trigger1=sysvar(2)<var(0)
+trigger1=sysvar(2)<var(17)+var(0)
 fvar(29)=var(45+var(36))-var(50)
 
 [state ]
@@ -8785,7 +8797,7 @@ supermovetime=99990000000
 
 [state ]
 type=helper
-trigger1=sysvar(2)=floor(var(40)*var(0)/8.0)
+trigger1=sysvar(2)=floor(var(40)*var(17)/4.0)
 name="pillar_left_ripple"
 id=var(9)
 stateno=var(9)
@@ -8802,7 +8814,7 @@ supermovetime=99990000000
 
 [state ]
 type=helper
-trigger1=sysvar(2)=floor(var(40)*var(0)/8.0)
+trigger1=sysvar(2)=floor(var(40)*var(17)/4.0)
 name="pillar_right_ripple"
 id=var(10)
 stateno=var(10)
@@ -8836,7 +8848,7 @@ supermovetime=99990000000
 
 [state ]
 type=changestate
-trigger1=sysvar(2)>=var(0)
+trigger1=sysvar(2)>=var(17)+var(0)
 value=599900
 
 [state ]
