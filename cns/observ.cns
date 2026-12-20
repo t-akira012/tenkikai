@@ -58,6 +58,16 @@ ignorehitpause=1
 
 ;; ----------------------------------------------------------------------------
 
+;; 地表浄化中のラウンド終了待ち
+
+[state ]
+type=assertspecial
+triggerall=!ishelper
+trigger1=stateno=[3000,3001]
+trigger2=numhelper(504050)>0
+flag=roundnotover
+ignorehitpause=1
+
 ;; Root試合終了直後Ctrl有効化
 
 [state ]
@@ -65,6 +75,7 @@ type=ctrlset
 trigger1=!ishelper
 trigger1=roundstate=3
 trigger1=stateno!=303
+trigger1=stateno!=[3000,3001]
 value=1
 ignorehitpause=1
 

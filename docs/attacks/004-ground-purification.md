@@ -28,6 +28,8 @@
 
 アイキャッチは90tickの `SuperPause` 終了時に消える。背景暗転は本編終了まで継続し、その後にフェードアウトする。
 
+本編中に勝敗が決まった場合も光弾と光柱の演出を進め、暗転のフェードアウトが終わるまでラウンド終了を待つ。
+
 ## 実装対応
 
 StateDef `-1` は入力bit 20からStateDef `3000`へ遷移する。StateDef `3000` は[背景色変更Helper](../design/effect/004-background-color.md)を生成して `SuperPause` を開始する。停止中は本体の位置と操作を固定し、フラッシュのピークで空表示Action `301` に切り替える。同じピークでHelperがアイキャッチSprite `30000,0` を使うAction `30000` のExplodを生成する。`the_controller` の全体非表示フラグは切り替え時から本編のStateDef `3001` 終了まで頭部、Aura、残像にも適用する。

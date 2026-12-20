@@ -5835,6 +5835,11 @@ var(37)=3001
 [state ]
 type=varset
 trigger1=1
+var(44)=1
+
+[state ]
+type=varset
+trigger1=1
 var(2)=30
 
 [state ]
@@ -9430,7 +9435,7 @@ sysvar(3)=ceil(abs(pos y)/vel y)+2
 [state ]
 type=varset
 trigger1=1
-sysvar(4)=0
+sysvar(4)=1
 
 [state ]
 type=changestate
@@ -9963,7 +9968,7 @@ sysvar(3)=var(16)-1
 [state ]
 type=varset
 trigger1=1
-sysvar(4)=0
+sysvar(4)=var(27)>0
 
 [state ]
 type=changestate
@@ -10526,7 +10531,7 @@ sysvar(3)=ceil((parent,var(16))*ifelse((parent,var(27))>0,2.0/3,1.0))-1
 [state ]
 type=varset
 trigger1=1
-sysvar(4)=0
+sysvar(4)=parent,sysvar(4)
 
 [state ]
 type=changestate
@@ -10584,7 +10589,7 @@ sysvar(3)=ceil((parent,var(16))*ifelse((parent,var(27))>0,2.0/3,1.0))-1
 [state ]
 type=varset
 trigger1=1
-sysvar(4)=0
+sysvar(4)=parent,sysvar(4)
 
 [state ]
 type=changestate
@@ -11053,6 +11058,9 @@ triggerall=(sysvar(1)&2)=0
 trigger1=roundstate=2
 trigger1=sysvar(2)>=var(10)
 trigger1=pos y>=0
+trigger2=roundstate=3
+trigger2=var(20)>0
+trigger2=pos y>=0
 name="light_pillar_from_falling_ball"
 id=ifelse(var(21)>0,var(21),511000)
 stateno=ifelse(var(21)>0,var(21),511000)

@@ -2409,7 +2409,7 @@ time=0
 
 [state ]
 type=helper
-triggerall=roundstate=2
+triggerall=roundstate=[2,3]
 triggerall=time<160
 triggerall=numhelper(511005)<11
 trigger1=!time
@@ -2426,7 +2426,7 @@ ownpal=1
 
 [state ]
 type=changestate
-trigger1=roundstate!=2
+trigger1=roundstate!=[2,3]
 value=0
 ctrl=1
 
