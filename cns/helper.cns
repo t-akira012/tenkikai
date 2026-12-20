@@ -8518,27 +8518,27 @@ var(21)=0
 [state ]
 type=varset
 trigger1=1
-var(22)=1
+var(22)=2
 
 [state ]
 type=varset
 trigger1=1
-var(23)=1
+var(23)=2
 
 [state ]
 type=varset
 trigger1=1
-var(24)=2
+var(24)=4
 
 [state ]
 type=varset
 trigger1=1
-var(25)=3
+var(25)=6
 
 [state ]
 type=varset
 trigger1=1
-var(26)=2
+var(26)=4
 
 [state ]
 type=varset
@@ -8548,42 +8548,42 @@ var(27)=0
 [state ]
 type=varset
 trigger1=1
-var(28)=6
+var(28)=12
 
 [state ]
 type=varset
 trigger1=1
-var(29)=9
+var(29)=18
 
 [state ]
 type=varset
 trigger1=1
-var(30)=72
+var(30)=144
 
 [state ]
 type=varset
 trigger1=1
-var(31)=24
+var(31)=48
 
 [state ]
 type=varset
 trigger1=1
-var(32)=12
+var(32)=24
 
 [state ]
 type=varset
 trigger1=1
-var(33)=9
+var(33)=18
 
 [state ]
 type=varset
 trigger1=1
-var(34)=6
+var(34)=12
 
 [state ]
 type=varset
 trigger1=1
-var(35)=3
+var(35)=6
 
 ;; 加速前の時間と表示時間。末尾の縮小は6f
 
