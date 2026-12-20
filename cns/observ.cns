@@ -238,16 +238,29 @@ trigger3=stateno!=[60,61]
 id=31001
 ignorehitpause=1
 
-;; 両方消えたtickから再表示までの期限を持つ。
+;; 前面と背面の再表示間隔を個別に抽選する。
 
 [state ]
 type=varset
 triggerall=!ishelper
-trigger1=var(18)=-1
-trigger1=!numexplod(31000)
-trigger1=!numexplod(31001)
-var(18)=var(0)+70
+triggerall=roundstate=2
+trigger1=var(18)=0
+trigger2=var(18)=-1
+trigger2=!numexplod(31000)
+var(18)=var(0)+ifelse(var(18)=-1,70,0)+random%31
 ignorehitpause=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=movetype=I
+triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(18)>0
+triggerall=var(0)>=var(18)
+triggerall=(var(0)%2)=0
+trigger1=!numexplod(31000)
+fvar(30)=random*2*pi/1000.0
 
 [state ]
 type=explod
@@ -255,13 +268,14 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(18)>=0
+triggerall=var(18)>0
 triggerall=var(0)>=var(18)
+triggerall=(var(0)%2)=0
 trigger1=!numexplod(31000)
 anim=31000
 id=31000
 postype=p1
-pos=65*facing,-55
+pos=35*cos(fvar(30))*facing,-55+35*sin(fvar(30))
 facing=facing
 bindtime=40
 removetime=40
@@ -270,18 +284,48 @@ sprpriority=3
 ownpal=1
 
 [state ]
+type=varset
+triggerall=!ishelper
+trigger1=numexplod(31000)>0
+var(18)=-1
+ignorehitpause=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+trigger1=var(19)=0
+trigger2=var(19)=-1
+trigger2=!numexplod(31001)
+var(19)=var(0)+ifelse(var(19)=-1,70,0)+random%31
+ignorehitpause=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=movetype=I
+triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(19)>0
+triggerall=var(0)>=var(19)
+triggerall=(var(0)%2)=1
+trigger1=!numexplod(31001)
+fvar(30)=random*2*pi/1000.0
+
+[state ]
 type=explod
 triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
-triggerall=var(18)>=0
-triggerall=var(0)>=var(18)
+triggerall=var(19)>0
+triggerall=var(0)>=var(19)
+triggerall=(var(0)%2)=1
 trigger1=!numexplod(31001)
 anim=31000
 id=31001
 postype=p1
-pos=-65*facing,-55
+pos=35*cos(fvar(30))*facing,-55+35*sin(fvar(30))
 facing=facing
 bindtime=40
 removetime=40
@@ -292,9 +336,8 @@ ownpal=1
 [state ]
 type=varset
 triggerall=!ishelper
-trigger1=numexplod(31000)>0
-trigger2=numexplod(31001)>0
-var(18)=-1
+trigger1=numexplod(31001)>0
+var(19)=-1
 ignorehitpause=1
 
 [statedef -3]
