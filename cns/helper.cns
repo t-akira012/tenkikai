@@ -8483,7 +8483,7 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(0)=120
+var(0)=40+floor(random*16/1000.0)
 
 [state ]
 type=varset
@@ -8498,7 +8498,7 @@ var(2)=256
 [state ]
 type=varset
 trigger1=1
-var(3)=12
+var(3)=40
 
 [state ]
 type=varset
@@ -8508,7 +8508,7 @@ var(4)=502020
 [state ]
 type=varset
 trigger1=1
-var(5)=var(3)-1
+var(5)=11
 
 [state ]
 type=varset
@@ -8518,27 +8518,45 @@ fvar(0)=0.40
 [state ]
 type=varset
 trigger1=1
-fvar(1)=0.22
+var(6)=200
 
 [state ]
 type=varset
 trigger1=1
-fvar(2)=ifelse(random<500,-1,1)*(0.8+(3.0-0.8)*random/999.0)/3
+var(7)=ifelse(random<500,-1,1)
+
+[state ]
+type=varset
+trigger1=var(7)>0&&frontedgedist<var(3)
+trigger1=backedgedist>=var(3)
+trigger2=var(7)<0&&backedgedist<var(3)
+trigger2=frontedgedist>=var(3)
+var(7)=-var(7)
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=4+(7.0-4)*random/999.0
+fvar(3)=ifelse(var(7)>0,frontedgedist,backedgedist)
+
+[state ]
+type=varset
+trigger1=fvar(3)>var(6)
+fvar(3)=var(6)
 
 [state ]
 type=varset
 trigger1=1
-fvar(4)=0
+fvar(1)=pos x
 
 [state ]
 type=varset
 trigger1=1
-fvar(5)=pos y
+fvar(2)=var(7)*facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.0,ifelse(fvar(3)>0,fvar(3),0))
+
+[state ]
+type=varset
+trigger1=1
+fvar(5)=ifelse(pos y<0,pos y,0)
 
 [state ]
 type=varset
@@ -9846,55 +9864,23 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
-;; 揺れを残したまま降下を始める
-
-[state ]
-type=varadd
-trigger1=sysvar(2)>=var(3)
-trigger1=sysvar(2)<2*var(3)
-fvar(4)=fvar(1)*(sysvar(2)+1-var(3))/var(3)
-
-[state ]
-type=varadd
-trigger1=sysvar(2)>=2*var(3)
-fvar(4)=fvar(1)
-
-[state ]
-type=varadd
-trigger1=1
-fvar(5)=fvar(4)
+;; 横に流れながら、同じ時間をかけて床へ降りる
 
 [state ]
 type=varset
 trigger1=1
-fvar(7)=cos(pi*(sysvar(2)+1)/var(3))
-
-[state ]
-type=varset
-trigger1=1
-fvar(8)=fvar(5)-fvar(3)*(1-fvar(7))/2
-
-[state ]
-type=varset
-trigger1=1
-fvar(6)=1
-
-[state ]
-type=varset
-trigger1=pos y<0
-trigger1=fvar(8)>=0
-fvar(6)=-(pos y)/(fvar(8)-pos y)
+fvar(4)=(sysvar(2)+1)*1.0/var(0)
 
 [state ]
 type=posset
 trigger1=1
-x=pos x+fvar(2)*(1+0.5*fvar(7))*fvar(6)
-y=ifelse(fvar(8)>=0,0,fvar(8))
+x=fvar(1)+fvar(2)*fvar(4)
+y=fvar(5)*(1-fvar(4)*(0.6+0.4*fvar(4)))
 
 [state ]
 type=helper
 trigger1=roundstate=2
-trigger1=pos y>=0
+trigger1=sysvar(2)>=sysvar(3)
 name="light_pillar_from_falling_ball"
 id=511000
 stateno=511000
@@ -9911,7 +9897,7 @@ supermovetime=99990000000
 
 [state ]
 type=varset
-trigger1=pos y>=0
+trigger1=sysvar(2)>=sysvar(3)
 sysvar(1)=sysvar(1)|2
 
 [state ]
