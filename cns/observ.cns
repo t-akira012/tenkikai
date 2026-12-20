@@ -238,20 +238,33 @@ trigger3=stateno!=[60,61]
 id=31001
 ignorehitpause=1
 
+;; 両方消えたtickから再表示までの期限を持つ。
+
+[state ]
+type=varset
+triggerall=!ishelper
+trigger1=var(18)=-1
+trigger1=!numexplod(31000)
+trigger1=!numexplod(31001)
+var(18)=var(0)+70
+ignorehitpause=1
+
 [state ]
 type=explod
 triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(18)>=0
+triggerall=var(0)>=var(18)
 trigger1=!numexplod(31000)
 anim=31000
 id=31000
 postype=p1
-pos=15*cos((var(0)%160)*3*pi/80)*facing,-55+15*sin((var(0)%160)*3*pi/80)
+pos=65*facing,-55
 facing=facing
-bindtime=20
-removetime=20
+bindtime=40
+removetime=40
 scale=0.04,0.04
 sprpriority=3
 ownpal=1
@@ -262,17 +275,27 @@ triggerall=!ishelper
 triggerall=roundstate=2
 triggerall=movetype=I
 triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(18)>=0
+triggerall=var(0)>=var(18)
 trigger1=!numexplod(31001)
 anim=31000
 id=31001
 postype=p1
-pos=-15*cos((var(0)%160)*3*pi/80)*facing,-55-15*sin((var(0)%160)*3*pi/80)
+pos=-65*facing,-55
 facing=facing
-bindtime=20
-removetime=20
+bindtime=40
+removetime=40
 scale=0.04,0.04
 sprpriority=-3
 ownpal=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+trigger1=numexplod(31000)>0
+trigger2=numexplod(31001)>0
+var(18)=-1
+ignorehitpause=1
 
 [statedef -3]
 
