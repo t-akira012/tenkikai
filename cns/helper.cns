@@ -8148,12 +8148,12 @@ var(0)=4
 [state ]
 type=varset
 trigger1=1
-var(1)=50
+var(1)=20
 
 [state ]
 type=varset
 trigger1=1
-var(2)=90
+var(2)=40
 
 [state ]
 type=varset
