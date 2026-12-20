@@ -8145,17 +8145,17 @@ type=posset
 trigger1=1
 y=0
 
-;; 加速・縮小時間、光球寿命、素材と表示順
+;; 加速・半幅までの縮小時間、光球寿命、素材と表示順
 
 [state ]
 type=varset
 trigger1=1
-var(0)=3
+var(0)=2
 
 [state ]
 type=varset
 trigger1=1
-var(1)=4
+var(1)=2
 
 [state ]
 type=varset
@@ -8296,12 +8296,17 @@ type=varset
 trigger1=1
 var(50)=3
 
-;; 破裂時の楕円を下げる距離
+;; 破裂時の楕円を下げる距離と拡大率
 
 [state ]
 type=varset
 trigger1=1
 var(56)=5
+
+[state ]
+type=varset
+trigger1=1
+fvar(31)=1.5
 
 ;; 根元の底辺を覆う光球の発出範囲、速度、寿命と描画順
 
@@ -8575,7 +8580,7 @@ type=varset
 trigger1=1
 var(35)=3
 
-;; 加速前の時間と柱全体の表示時間
+;; 加速前の時間と柱全体の表示時間。半幅からの残りの縮小は6フレー�
 
 [state ]
 type=varset
@@ -8585,7 +8590,7 @@ var(17)=5
 [state ]
 type=varset
 trigger1=1
-var(16)=var(17)+var(0)+var(1)
+var(16)=var(17)+var(0)+var(1)+6
 
 [state ]
 type=changestate
@@ -8685,17 +8690,17 @@ var(36)=ceil(fvar(30))-1
 [state ]
 type=varset
 trigger1=1
-fvar(31)=0
+fvar(39)=0
 
 [state ]
 type=varset
 trigger1=var(36)>0
-fvar(31)=fvar(19+var(36))
+fvar(39)=fvar(19+var(36))
 
 [state ]
 type=varset
 trigger1=1
-fvar(32)=fvar(1)*(fvar(31)+(fvar(20+var(36))-fvar(31))*(fvar(30)-var(36)))
+fvar(32)=fvar(1)*(fvar(39)+(fvar(20+var(36))-fvar(39))*(fvar(30)-var(36)))
 
 [state ]
 type=varset
@@ -8705,7 +8710,12 @@ fvar(33)=fvar(0)
 [state ]
 type=varset
 trigger1=sysvar(2)>=var(17)+var(0)
-fvar(33)=fvar(0)*(var(16)-sysvar(2)-1)/var(1)
+fvar(33)=fvar(0)*(1-(sysvar(2)+1-var(17)-var(0))/(2.0*var(1)))
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(17)+var(0)+var(1)
+fvar(33)=fvar(0)*0.5*(var(16)-sysvar(2)-1)/(var(16)-var(17)-var(0)-var(1))
 
 [state ]
 type=varset
@@ -8734,17 +8744,22 @@ fvar(32)=var(45+var(36))
 [state ]
 type=varset
 trigger1=fvar(29)>0
-fvar(31)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
+fvar(39)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
+
+[state ]
+type=varset
+trigger1=fvar(29)>0
+fvar(30)=ifelse(var(36)>=var(40),fvar(31),1)
 
 [state ]
 type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,fvar(31)+ifelse(var(36)>=var(40),var(56),0)
+pos=0,fvar(39)+ifelse(var(36)>=var(40),var(56),0)
 bindtime=1
 removetime=1
-scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
+scale=var(41+var(36))*fvar(30)/var(49),var(45+var(36))*fvar(30)/var(49)
 sprpriority=var(5)
 ownpal=1
 trans=addalpha
@@ -8757,10 +8772,10 @@ type=explod
 trigger1=fvar(29)>0
 anim=var(18)
 postype=p1
-pos=0,fvar(31)+ifelse(var(36)>=var(40),var(56),0)
+pos=0,fvar(39)+ifelse(var(36)>=var(40),var(56),0)
 bindtime=1
 removetime=1
-scale=var(41+var(36))*1.0/var(49),var(45+var(36))*1.0/var(49)
+scale=var(41+var(36))*fvar(30)/var(49),var(45+var(36))*fvar(30)/var(49)
 sprpriority=var(6)
 ownpal=1
 trans=addalpha
@@ -8873,7 +8888,7 @@ fvar(30)=fvar(16)+fvar(32)*(26.0/fvar(2)-0.5)
 [state ]
 type=varset
 trigger1=fvar(29)>0
-fvar(30)=fvar(31)+var(45+var(36))*(0.5-1.0/var(49))
+fvar(30)=fvar(39)+var(45+var(36))*(0.5-1.0/var(49))
 
 [state ]
 type=varset
