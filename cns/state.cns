@@ -267,6 +267,43 @@ trigger1=animtime=0
 var(12)=0
 
 [state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=1
+projid=512006
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
+
+[state ]
 type=changestate
 trigger1=animtime=0
 value=0
@@ -418,6 +455,43 @@ trigger1=animtime=0
 var(12)=0
 
 [state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=1
+projid=512006
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
+
+[state ]
 type=changestate
 trigger1=animtime=0
 value=0
@@ -480,6 +554,43 @@ fvar(1)=12
 type=varset
 trigger1=(var(2)&1)!=0
 fvar(2)=3
+
+[state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=1
+projid=512005
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
 
 [state ]
 type=changestate
@@ -550,6 +661,43 @@ fvar(1)=-8
 type=varset
 trigger1=(var(2)&2)!=0
 fvar(2)=2
+
+[state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=1
+projid=512005
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
 
 [state ]
 type=changestate
@@ -1493,9 +1641,24 @@ trigger1=1
 var(13)=0
 
 [state ]
-type=hitdef
-trigger1=!time
-attr=A,SA
+type=projectile
+triggerall=roundstate=2
+trigger1=1
+projid=512000
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
 animtype=hard
 damage=95,5
 getpower=0,0
@@ -1512,6 +1675,7 @@ guard.velocity=-7
 air.velocity=-8,-7
 airguard.velocity=-5,-4
 fall=1
+hitonce=0
 
 [state ]
 type=changestate

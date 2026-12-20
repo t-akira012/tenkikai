@@ -4090,6 +4090,45 @@ trigger1=1
 flag=noshadow
 
 [state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=fvar(19)>0
+projid=512001
+projanim=512001
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+projscale=fvar(19)/65,fvar(19)/65
+offset=ifelse(var(44),0,floor(vel x)),ifelse(var(44),0,floor(vel y))
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
+
+[state ]
 type=changestate
 trigger1=1
 value=599030
@@ -6237,52 +6276,7 @@ var(19)=0
 [state ]
 type=varset
 trigger1=1
-var(20)=20
-
-[state ]
-type=varset
-trigger1=1
-var(21)=3
-
-[state ]
-type=varset
-trigger1=1
-var(22)=3
-
-[state ]
-type=varset
-trigger1=1
-var(23)=4
-
-[state ]
-type=varset
-trigger1=1
-var(24)=4
-
-[state ]
-type=varset
-trigger1=1
-var(25)=8
-
-[state ]
-type=varset
-trigger1=1
-var(26)=10
-
-[state ]
-type=varset
-trigger1=1
-var(27)=10
-
-[state ]
-type=varset
-trigger1=1
 var(28)=12
-
-[state ]
-type=varset
-trigger1=1
-var(29)=0
 
 [state ]
 type=varset
@@ -6373,26 +6367,6 @@ fvar(14)=6
 type=varset
 trigger1=1
 fvar(15)=0
-
-[state ]
-type=varset
-trigger1=1
-fvar(16)=-4
-
-[state ]
-type=varset
-trigger1=1
-fvar(17)=-3
-
-[state ]
-type=varset
-trigger1=1
-fvar(18)=-2.5
-
-[state ]
-type=varset
-trigger1=1
-fvar(19)=-3.5
 
 [state ]
 type=varset
@@ -6911,44 +6885,48 @@ ctrl=0
 velset=0,0
 
 [state ]
-type=varset
-trigger1=movecontact
-var(29)=1
-
-[state ]
-type=varset
-trigger1=var(29)=1
-sysvar(1)=sysvar(1)|2
-
-[state ]
 type=turn
 trigger1=p2dist x<0
 
 [state ]
-type=hitdef
-trigger1=var(29)=0
+type=projectile
+triggerall=roundstate=2
+trigger1=(sysvar(1)&2)=0
 trigger1=sysvar(2)>=var(28)
 trigger1=sysvar(2)<sysvar(3)-var(30)+1
+projid=var(31)
+projanim=512001
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+projscale=37.0*fvar(0)*fvar(2)/65,37.0*fvar(1)*fvar(2)/65
+supermovetime=99990000000
+pausemovetime=99990000000
 attr=A,SP
-animtype=light
-damage=var(20),var(21)
-priority=var(22),hit
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
 guardflag=MA
 hitflag=MAF
-pausetime=var(23),var(24)
-sparkxy=0,0
-ground.type=high
-ground.slidetime=var(25)
-ground.hittime=var(26)
-ground.velocity=fvar(16),0
-guard.velocity=fvar(19)
-air.hittime=var(27)
-air.velocity=fvar(17),fvar(18)
-airguard.velocity=fvar(17),fvar(18)
-fall=0
-id=var(31)
-hitonce=1
-p1stateno=508910
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
 
 [state ]
 type=changestate
@@ -7576,6 +7554,45 @@ flag=invisible
 type=assertspecial
 trigger1=1
 flag=noshadow
+
+[state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=var(14)!=sysvar(2)
+trigger1=sysvar(2)<=var(2)
+projid=512004
+projanim=512002
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+offset=floor((160-screenpos x)*facing),floor(120-screenpos y)
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
 
 [state ]
 type=varset
@@ -9727,6 +9744,46 @@ trans=addalpha
 alpha=var(2),256-var(2)
 
 [state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=ishelper(511002)
+trigger1=(parent,fvar(33))>0
+projid=512003
+projanim=512000
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+projscale=(parent,fvar(33))/130.0,((parent,fvar(32))-(parent,fvar(29)))/130.0
+offset=0,floor(((parent,fvar(32))-(parent,fvar(29)))/50.0)
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
+
+[state ]
 type=assertspecial
 trigger1=(parent,fvar(33))<=0
 flag=invisible
@@ -9881,6 +9938,44 @@ type=posset
 trigger1=1
 x=fvar(1)+fvar(2)*fvar(4)
 y=fvar(9)
+
+[state ]
+type=projectile
+triggerall=roundstate=2
+trigger1=sysvar(2)<sysvar(3)
+projid=512002
+projanim=512001
+projremove=0
+projhits=8
+projmisstime=1
+projremovetime=1
+projpriority=1
+projedgebound=1000
+projstagebound=1000
+projheightbound=-1000,300
+postype=p1
+velocity=0,0
+projscale=37.0*fvar(0)/65,37.0*fvar(0)/65
+supermovetime=99990000000
+pausemovetime=99990000000
+attr=A,SP
+animtype=hard
+damage=95,5
+getpower=0,0
+priority=4,hit
+guardflag=MA
+hitflag=MAF
+pausetime=8,7
+sparkxy=-10,-60
+ground.type=low
+ground.slidetime=20
+ground.hittime=20
+ground.velocity=-8,-7
+guard.velocity=-7
+air.velocity=-8,-7
+airguard.velocity=-5,-4
+fall=1
+hitonce=0
 
 [state ]
 type=helper
