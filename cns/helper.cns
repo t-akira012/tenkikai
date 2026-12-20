@@ -10644,7 +10644,7 @@ alpha=var(2),256-var(2)
 type=changestate
 triggerall=(parent,var(27))>0
 triggerall=roundstate=2
-triggerall=(root,projcontacttime(0))!=[0,7]
+triggerall=(root,projcontacttime(0))!=[0,1]
 trigger1=ishelper(511002)
 trigger1=(parent,fvar(33))>0
 value=511950
@@ -11044,7 +11044,7 @@ type=changestate
 triggerall=var(20)>0
 triggerall=(sysvar(1)&2)=0
 triggerall=roundstate=2
-triggerall=(root,projcontacttime(0))!=[0,7]
+triggerall=(root,projcontacttime(0))!=[0,1]
 trigger1=sysvar(2)<sysvar(3)
 trigger1=pos y<0
 value=511950
@@ -11086,7 +11086,7 @@ damage=95,5
 getpower=0,0
 priority=4,hit
 hitflag=MAFD
-pausetime=8,7
+pausetime=40,40
 sparkxy=-10,-60
 ground.type=low
 ground.slidetime=20
