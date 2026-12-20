@@ -5821,7 +5821,7 @@ var(4)=30
 [state ]
 type=varset
 trigger1=1
-var(1)=var(35)+180+var(4)
+var(1)=var(35)+160+var(4)
 
 [state ]
 type=varset
@@ -9430,7 +9430,14 @@ ctrl=0
 anim=301
 velset=0,0
 
-;; 超必殺技の柱は通常の寸法と合成を使い、固有の背景暗転と判定を発生させない。
+;; 着弾した光弾から渡された位置で、柱が出る瞬間に画面を揺らす。
+
+[state ]
+type=envshake
+trigger1=1
+time=6
+freq=90
+ampl=-3
 
 [state ]
 type=varset
@@ -9561,42 +9568,42 @@ var(40)=2
 [state ]
 type=varset
 trigger1=1
-var(41)=30
+var(41)=30/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(42)=40
+var(42)=40/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(43)=80
+var(43)=80/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(44)=42
+var(44)=42/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(45)=10
+var(45)=10/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(46)=14
+var(46)=14/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(47)=26
+var(47)=26/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
 trigger1=1
-var(48)=16
+var(48)=16/ifelse(var(27)>0,2,1)
 
 [state ]
 type=varset
@@ -9933,7 +9940,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(17)+var(0)+ifelse(var(2)>var(3),var(2),var(3))-1
+sysvar(3)=ceil((var(17)+var(0))*ifelse(var(27)>0,2.0/3,1.0))+ifelse(var(2)>var(3),var(2),var(3))-1
 
 [state ]
 type=varset
@@ -9977,17 +9984,22 @@ type=posset
 trigger1=1
 y=0
 
+[state ]
+type=varset
+trigger1=1
+fvar(34)=(sysvar(2)+1)*ifelse(var(27)>0,1.5,1.0)-1
+
 ;; 伸長標本の前半は加速前、後半は加速時間に割り当てる
 
 [state ]
 type=varset
 trigger1=1
-fvar(30)=(sysvar(2)+1)*4.0/var(17)
+fvar(30)=(fvar(34)+1)*4.0/var(17)
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(17)
-fvar(30)=4+(sysvar(2)+1-var(17))*4.0/var(0)
+trigger1=fvar(34)>=var(17)
+fvar(30)=4+(fvar(34)+1-var(17))*4.0/var(0)
 
 [state ]
 type=varset
@@ -10021,17 +10033,17 @@ fvar(33)=fvar(0)
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(17)+var(0)
-fvar(33)=fvar(0)*(1-(sysvar(2)+1-var(17)-var(0))/(2.0*var(1)))
+trigger1=fvar(34)>=var(17)+var(0)
+fvar(33)=fvar(0)*(1-(fvar(34)+1-var(17)-var(0))/(2.0*var(1)))
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(17)+var(0)+var(1)
-fvar(33)=fvar(0)*0.5*(var(16)-sysvar(2)-1)/(var(16)-var(17)-var(0)-var(1))
+trigger1=fvar(34)>=var(17)+var(0)+var(1)
+fvar(33)=fvar(0)*0.5*(var(16)-fvar(34)-1)/(var(16)-var(17)-var(0)-var(1))
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(16)
+trigger1=fvar(34)>=var(16)
 fvar(33)=0
 
 ;; 楕円の上端を柱に少し重ね、根元から先端まで輪郭をつなぐ
@@ -10044,7 +10056,7 @@ fvar(29)=0
 [state ]
 type=varset
 trigger1=var(36)<var(19)
-trigger1=sysvar(2)<var(17)+var(0)
+trigger1=fvar(34)<var(17)+var(0)
 fvar(29)=var(45+var(36))-var(50)
 
 [state ]
@@ -10072,8 +10084,8 @@ var(37)=var(36)
 
 [state ]
 type=varset
-trigger1=sysvar(2)>=var(38)
-var(37)=ceil((var(38)+floor((sysvar(2)-var(38))*(var(17)-var(38))/fvar(37))+1)*4.0/var(17))-1
+trigger1=fvar(34)>=var(38)
+var(37)=ceil((var(38)+floor((fvar(34)-var(38))*(var(17)-var(38))/fvar(37))+1)*4.0/var(17))-1
 
 [state ]
 type=varset
@@ -10153,6 +10165,7 @@ supermovetime=99990000000
 
 [state ]
 type=helper
+triggerall=!var(27)
 trigger1=sysvar(2)=floor(var(40)*var(17)/4.0)
 name="pillar_left_ripple"
 id=var(9)
@@ -10170,6 +10183,7 @@ supermovetime=99990000000
 
 [state ]
 type=helper
+triggerall=!var(27)
 trigger1=sysvar(2)=floor(var(40)*var(17)/4.0)
 name="pillar_right_ripple"
 id=var(10)
@@ -10205,7 +10219,7 @@ supermovetime=99990000000
 
 [state ]
 type=changestate
-trigger1=sysvar(2)>=var(17)+var(0)
+trigger1=fvar(34)>=var(17)+var(0)
 value=599900
 
 [state ]
@@ -10234,6 +10248,51 @@ var(37)=var(20+var(36))
 type=varset
 trigger1=1
 var(38)=var(28+var(36))
+
+;; 圧縮で飛ばす標本の発出数は、次の標本に合算する。
+
+[state ]
+type=varset
+trigger1=var(27)>0
+fvar(35)=floor(fvar(34))
+
+[state ]
+type=varset
+trigger1=var(27)>0
+fvar(36)=ceil(ifelse(fvar(35)<var(17),(fvar(35)+1)*4.0/var(17),4+(fvar(35)+1-var(17))*4.0/var(0)))-1
+
+[state ]
+type=varset
+trigger1=var(27)>0
+var(37)=var(20+fvar(36))
+
+[state ]
+type=varset
+trigger1=var(27)>0
+var(38)=var(28+fvar(36))
+
+[state ]
+type=varset
+trigger1=var(27)>0
+trigger1=sysvar(2)%2
+fvar(36)=ceil(ifelse(fvar(35)<=var(17),fvar(35)*4.0/var(17),4+(fvar(35)-var(17))*4.0/var(0)))-1
+
+[state ]
+type=varadd
+trigger1=var(27)>0
+trigger1=sysvar(2)%2
+var(37)=var(20+fvar(36))
+
+[state ]
+type=varadd
+trigger1=var(27)>0
+trigger1=sysvar(2)%2
+var(38)=var(28+fvar(36))
+
+[state ]
+type=varset
+trigger1=var(27)>0
+var(38)=var(38)/6
 
 [state ]
 type=varset
@@ -10449,7 +10508,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=(parent,var(16))-1
+sysvar(3)=ceil((parent,var(16))*ifelse((parent,var(27))>0,2.0/3,1.0))-1
 
 [state ]
 type=varset
@@ -10507,7 +10566,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=(parent,var(16))-1
+sysvar(3)=ceil((parent,var(16))*ifelse((parent,var(27))>0,2.0/3,1.0))-1
 
 [state ]
 type=varset
@@ -10557,7 +10616,7 @@ fvar(1)=0
 
 [state ]
 type=varset
-trigger1=(parent,sysvar(2))>=(parent,var(17))+(parent,var(0))+(parent,var(1))
+trigger1=(parent,fvar(33))<=(parent,fvar(0))/2
 fvar(1)=(parent,fvar(32))*(1-2*(parent,fvar(33))/(parent,fvar(0)))/3
 
 [state ]
@@ -10586,7 +10645,6 @@ alpha=var(2),256-var(2)
 
 [state ]
 type=projectile
-triggerall=(parent,var(27))=0
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=ishelper(511002)
@@ -10885,7 +10943,31 @@ palpostbright=0,0,0
 palmul=fvar(17),fvar(18),fvar(19)
 
 [state ]
+type=changestate
+trigger1=1
+value=511945
+
+[statedef 511945]
+type=a
+movetype=I
+physics=N
+ctrl=0
+
+[state ]
+type=varset
+trigger1=var(22)>0
+trigger1=(root,stateno)!=var(22)
+sysvar(1)=sysvar(1)|2
+
+[state ]
+type=posset
+trigger1=var(20)>0
+trigger1=pos y>0
+y=0
+
+[state ]
 type=projectile
+triggerall=(sysvar(1)&2)=0
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=sysvar(2)<sysvar(3)
@@ -10922,29 +11004,6 @@ air.velocity=-8,-7
 airguard.velocity=-5,-4
 fall=1
 hitonce=0
-
-[state ]
-type=changestate
-trigger1=1
-value=511945
-
-[statedef 511945]
-type=a
-movetype=I
-physics=N
-ctrl=0
-
-[state ]
-type=varset
-trigger1=var(22)>0
-trigger1=(root,stateno)!=var(22)
-sysvar(1)=sysvar(1)|2
-
-[state ]
-type=posset
-trigger1=var(20)>0
-trigger1=pos y>0
-y=0
 
 [state ]
 type=helper

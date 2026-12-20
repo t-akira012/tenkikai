@@ -2411,10 +2411,10 @@ time=0
 [state ]
 type=helper
 triggerall=roundstate=2
-triggerall=time<180
-triggerall=numhelper(511005)<6
+triggerall=time<160
+triggerall=numhelper(511005)<11
 trigger1=!time
-trigger2=random<360
+trigger2=random<675
 name="super_falling_light_ball"
 id=511005
 stateno=511005
@@ -2427,7 +2427,11 @@ ownpal=1
 
 [state ]
 type=changestate
-trigger1=time>=180
-trigger2=roundstate!=2
+trigger1=roundstate!=2
 value=0
 ctrl=1
+
+[state ]
+type=changestate
+trigger1=time>=160
+value=302
