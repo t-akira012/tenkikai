@@ -2851,7 +2851,27 @@ var(4)=ifelse(var(3),5,-2)
 [state ]
 type=varset
 trigger1=1
-var(10)=var(1)
+var(6)=var(1)
+
+[state ]
+type=varset
+trigger1=1
+var(7)=12
+
+[state ]
+type=varset
+trigger1=1
+var(8)=1
+
+[state ]
+type=varset
+trigger1=1
+var(9)=1
+
+[state ]
+type=varset
+trigger1=1
+var(10)=12
 
 [state ]
 type=varset
@@ -2876,7 +2896,12 @@ var(17)=360
 [state ]
 type=varset
 trigger1=1
-var(20)=1
+var(14)=-60
+
+[state ]
+type=varset
+trigger1=1
+var(15)=121
 
 [state ]
 type=varset
@@ -2901,12 +2926,7 @@ fvar(4)=0.012
 [state ]
 type=varset
 trigger1=1
-fvar(8)=240
-
-[state ]
-type=varset
-trigger1=1
-fvar(9)=256
+fvar(16)=0.08
 
 [state ]
 type=selfstate
@@ -3242,14 +3262,8 @@ value=var(4)
 
 [state ]
 type=trans
-trigger1=!var(20)
+trigger1=1
 trans=sub
-
-[state ]
-type=trans
-trigger1=var(20)
-trans=addalpha
-alpha=floor(fvar(8)),floor(fvar(9))
 
 [state ]
 type=playerpush
@@ -8562,7 +8576,7 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(0)=6
+var(0)=12
 
 [state ]
 type=varset
@@ -8592,6 +8606,11 @@ var(5)=9
 [state ]
 type=varset
 trigger1=1
+var(6)=1
+
+[state ]
+type=varset
+trigger1=1
 sysvar(0)=8192
 
 [state ]
@@ -8607,7 +8626,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(1)-1
+sysvar(3)=var(1)+1
 
 [state ]
 type=varset
@@ -8687,6 +8706,16 @@ var(11)=(parent,var(2))
 [state ]
 type=varset
 trigger1=1
+var(12)=parent,id
+
+[state ]
+type=varset
+trigger1=1
+fvar(15)=1
+
+[state ]
+type=varset
+trigger1=1
 fvar(5)=ifelse((parent,pos y)<0,(parent,pos y),0)
 
 [state ]
@@ -8708,7 +8737,12 @@ fvar(2)=fvar(10)*facing
 
 [state ]
 type=varset
-trigger1=1
+trigger1=abs(fvar(2))<0.01
+fvar(6)=ifelse(fvar(11)<0,3*pi/2,pi/2)
+
+[state ]
+type=varset
+trigger1=abs(fvar(2))>=0.01
 fvar(6)=atan(fvar(11)*(parent,var(4))/(fvar(2)*(parent,var(5))))+ifelse(fvar(2)<0,pi,ifelse(fvar(11)<0,2*pi,0))
 
 ;; 巻き数と床に触れる半径を決める
@@ -9973,6 +10007,32 @@ flag=invisible
 flag2=noshadow
 
 [state ]
+type=varset
+trigger1=(root,var(2)&16)=0
+var(8)=1
+
+[state ]
+type=varset
+triggerall=var(6)
+triggerall=sysvar(2)>0
+trigger1=(root,var(2)&96)!=0
+trigger2=var(8)
+trigger2=(root,var(2)&16)!=0
+var(7)=ifelse((root,var(2)&64)!=0,3,ifelse((root,var(2)&32)!=0,2,1))
+
+[state ]
+type=varset
+trigger1=var(6)
+trigger1=var(7)>0
+sysvar(3)=sysvar(2)+2
+
+[state ]
+type=varset
+trigger1=var(7)>0
+trigger2=sysvar(2)>=var(1)-1
+var(6)=0
+
+[state ]
 type=helper
 trigger1=roundstate=2
 trigger1=!sysvar(2)
@@ -10107,7 +10167,14 @@ trigger1=sysvar(2)<var(11)
 x=fvar(1)+fvar(10)*fvar(12)
 y=fvar(5)+fvar(11)*fvar(12)
 
-;; 待機の後、発出点を中心に黄金螺旋を描く
+;; 待機の後、選択した半径で黄金螺旋を描く
+
+[state ]
+type=varset
+trigger1=sysvar(2)<=var(10)
+trigger1=playeridexist(var(12))
+trigger1=(parent,var(7))>0
+fvar(15)=ifelse((parent,var(7))=3,2.0,ifelse((parent,var(7))=2,1.5,1.0))
 
 [state ]
 type=varset
@@ -10117,19 +10184,40 @@ fvar(4)=fvar(7)*(sysvar(2)-var(10)+1)*1.0/var(0)
 [state ]
 type=varset
 trigger1=sysvar(2)>=var(10)
-fvar(9)=fvar(8)*1.61803398875**(2*(fvar(4)-fvar(7))/pi)
+fvar(9)=fvar(8)*fvar(15)*1.61803398875**(2*(fvar(4)-fvar(7))/pi)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(10)
+fvar(13)=fvar(1)+facing*fvar(9)*cos(fvar(6)+fvar(4))
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(10)
+fvar(14)=ifelse(sysvar(2)>=sysvar(3)&&fvar(15)=1,0,fvar(5)+fvar(9)*sin(fvar(6)+fvar(4)))
+
+;; 床を越える場合は直前の座標との交点に着地
 
 [state ]
 type=posset
 trigger1=sysvar(2)>=var(10)
-x=fvar(1)+facing*fvar(9)*cos(fvar(6)+fvar(4))
-y=ifelse(sysvar(2)<sysvar(3),fvar(5)+fvar(9)*sin(fvar(6)+fvar(4)),0)
+trigger1=fvar(14)>0
+x=pos x+(fvar(13)-pos x)*(-pos y)/(fvar(14)-pos y)
+y=0
+
+[state ]
+type=posset
+trigger1=sysvar(2)>=var(10)
+trigger1=fvar(14)<=0
+x=fvar(13)
+y=fvar(14)
 
 [state ]
 type=projectile
 triggerall=roundstate=2
 triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=sysvar(2)<sysvar(3)
+trigger1=sysvar(2)<var(10)||pos y<0
 projid=512002
 projanim=512001
 projremove=1

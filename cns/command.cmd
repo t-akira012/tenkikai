@@ -267,6 +267,7 @@ trigger2=ctrl
 [state ]
 type=changestate
 value=1306
+triggerall=(numhelper(511003)=0)||(helper(511003),var(6)=0)
 triggerall=(var(2)&262144)!=0
 trigger1=(var(2)&-2147483648)!=0
 trigger2=(var(2)&-2147483648)=0
@@ -277,6 +278,7 @@ trigger2=ctrl
 [state ]
 type=changestate
 value=1400
+triggerall=(numhelper(511003)=0)||(helper(511003),var(6)=0)
 triggerall=(var(2)&524288)!=0
 trigger1=(var(2)&-2147483648)!=0
 trigger2=(var(2)&-2147483648)=0
@@ -287,6 +289,7 @@ trigger2=ctrl
 [state ]
 type=changestate
 value=300
+triggerall=(numhelper(511003)=0)||(helper(511003),var(6)=0)
 triggerall=(var(2)&2048)!=0
 trigger1=(var(2)&-2147483648)!=0
 trigger2=(var(2)&-2147483648)=0
@@ -435,6 +438,7 @@ trigger2=ctrl
 [state ]
 type=changestate
 value=4003
+triggerall=(numhelper(511003)=0)||(helper(511003),var(6)=0)
 triggerall=(var(2)&64)!=0
 trigger1=(var(2)&-2147483648)!=0
 trigger2=(var(2)&-2147483648)=0
