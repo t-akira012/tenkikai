@@ -3786,7 +3786,7 @@ velset=0,0
 
 [state ]
 type=helper
-trigger1=sysvar(2)<sysvar(3)
+trigger1=!sysvar(2)
 trigger1=(root,numhelper(504040))=0
 name="gravity_sphere_blue_background"
 id=504040
@@ -5715,27 +5715,27 @@ ctrl=0
 anim=-1
 velset=0,0
 
-;; 重力球の寿命に同期する青背景暗転
+;; 重力球の発出時だけ青背景暗転
 
 [state ]
 type=varset
 trigger1=1
-var(1)=(parent,var(2))
+var(1)=40
 
 [state ]
 type=varset
 trigger1=1
-var(2)=(parent,var(1))
+var(2)=8
 
 [state ]
 type=varset
 trigger1=1
-var(3)=var(1)-var(2)-(parent,var(30))
+var(4)=8
 
 [state ]
 type=varset
 trigger1=1
-var(4)=(parent,var(30))
+var(3)=var(1)-var(2)-var(4)
 
 [state ]
 type=varset
@@ -5745,17 +5745,17 @@ var(5)=var(1)
 [state ]
 type=varset
 trigger1=1
-var(9)=72
+var(9)=216
 
 [state ]
 type=varset
 trigger1=1
-var(10)=62
+var(10)=186
 
 [state ]
 type=varset
 trigger1=1
-var(11)=44
+var(11)=132
 
 [state ]
 type=varset
@@ -5776,11 +5776,6 @@ var(40)=504040
 type=varset
 trigger1=1
 var(41)=-5
-
-[state ]
-type=varset
-trigger1=1
-var(42)=(parent,sysvar(2))
 
 [state ]
 type=varset
@@ -5996,7 +5991,7 @@ sysvar(0)=16
 [state ]
 type=varset
 trigger1=1
-sysvar(2)=var(42)
+sysvar(2)=0
 
 [state ]
 type=varset
