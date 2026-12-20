@@ -8576,7 +8576,7 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(0)=12
+var(0)=8
 
 [state ]
 type=varset
