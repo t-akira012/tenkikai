@@ -69,10 +69,30 @@ ignorehitpause=1
 ;; 地表浄化中のラウンド終了待ち
 
 [state ]
+type=varset
+triggerall=!ishelper
+trigger1=roundstate<2
+var(1)=0
+ignorehitpause=1
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=[3,4]
+triggerall=!var(1)
+triggerall=winko||loseko||(!alive&&(enemynear,alive)=0)
+trigger1=stateno=[3000,3001]
+trigger2=numhelper(504050)>0
+var(1)=gametime+120
+ignorehitpause=1
+
+[state ]
 type=assertspecial
 triggerall=!ishelper
 trigger1=stateno=[3000,3001]
 trigger2=numhelper(504050)>0
+trigger3=roundstate=[3,4]
+trigger3=gametime<var(1)
 flag=roundnotover
 ignorehitpause=1
 
