@@ -8296,7 +8296,7 @@ type=varset
 trigger1=1
 var(50)=3
 
-;; 破裂時の楕円を下げる距離と拡大率
+;; 破裂楕円のY補正、寸法と時間の倍率
 
 [state ]
 type=varset
@@ -8746,20 +8746,42 @@ type=varset
 trigger1=fvar(29)>0
 fvar(39)=floor(fvar(16)-var(45+var(36))*(0.5-1.0/var(49)))
 
+;; 破裂楕円の描画だけを引き延ばす
+
 [state ]
 type=varset
-trigger1=fvar(29)>0
-fvar(30)=ifelse(var(36)>=var(40),fvar(31),1)
+trigger1=1
+var(38)=floor(var(40)*var(17)/4.0)
+
+[state ]
+type=varset
+trigger1=1
+var(37)=var(36)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(38)
+var(37)=ceil((var(38)+floor((sysvar(2)-var(38))/fvar(31))+1)*4.0/var(17))-1
+
+[state ]
+type=varset
+trigger1=var(37)<var(19)
+fvar(28)=floor(fvar(16)-var(45+var(37))*(0.5-1.0/var(49)))+ifelse(var(37)>=var(40),var(56),0)
+
+[state ]
+type=varset
+trigger1=var(37)<var(19)
+fvar(30)=ifelse(var(37)>=var(40),fvar(31),1)
 
 [state ]
 type=explod
-trigger1=fvar(29)>0
+trigger1=var(37)<var(19)
 anim=var(18)
 postype=p1
-pos=0,fvar(39)+ifelse(var(36)>=var(40),var(56),0)
+pos=0,fvar(28)
 bindtime=1
 removetime=1
-scale=var(41+var(36))*fvar(30)/var(49),var(45+var(36))*fvar(30)/var(49)
+scale=var(41+var(37))*fvar(30)/var(49),var(45+var(37))*fvar(30)/var(49)
 sprpriority=var(5)
 ownpal=1
 trans=addalpha
@@ -8769,13 +8791,13 @@ supermovetime=99990000000
 
 [state ]
 type=explod
-trigger1=fvar(29)>0
+trigger1=var(37)<var(19)
 anim=var(18)
 postype=p1
-pos=0,fvar(39)+ifelse(var(36)>=var(40),var(56),0)
+pos=0,fvar(28)
 bindtime=1
 removetime=1
-scale=var(41+var(36))*fvar(30)/var(49),var(45+var(36))*fvar(30)/var(49)
+scale=var(41+var(37))*fvar(30)/var(49),var(45+var(37))*fvar(30)/var(49)
 sprpriority=var(6)
 ownpal=1
 trans=addalpha
