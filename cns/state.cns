@@ -269,12 +269,12 @@ var(12)=0
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=projcontacttime(0)!=[0,7]
 trigger1=1
 projid=512006
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -457,12 +457,12 @@ var(12)=0
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=projcontacttime(0)!=[0,7]
 trigger1=1
 projid=512006
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -558,12 +558,12 @@ fvar(2)=3
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=projcontacttime(0)!=[0,7]
 trigger1=1
 projid=512005
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -665,12 +665,12 @@ fvar(2)=2
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=projcontacttime(0)!=[0,7]
 trigger1=1
 projid=512005
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -1643,12 +1643,12 @@ var(13)=0
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=projcontacttime(0)!=[0,7]
 trigger1=1
 projid=512000
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000

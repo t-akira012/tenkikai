@@ -4092,12 +4092,12 @@ flag=noshadow
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=fvar(19)>0
 projid=512001
 projanim=512001
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -6891,14 +6891,14 @@ trigger1=p2dist x<0
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=(sysvar(1)&2)=0
 trigger1=sysvar(2)>=var(28)
 trigger1=sysvar(2)<sysvar(3)-var(30)+1
 projid=var(31)
 projanim=512001
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -7558,13 +7558,13 @@ flag=noshadow
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=var(14)!=sysvar(2)
 trigger1=sysvar(2)<=var(2)
 projid=512004
 projanim=512002
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -9746,13 +9746,13 @@ alpha=var(2),256-var(2)
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=ishelper(511002)
 trigger1=(parent,fvar(33))>0
 projid=512003
 projanim=512000
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
@@ -9942,12 +9942,12 @@ y=fvar(9)
 [state ]
 type=projectile
 triggerall=roundstate=2
+triggerall=(root,projcontacttime(0))!=[0,7]
 trigger1=sysvar(2)<sysvar(3)
 projid=512002
 projanim=512001
-projremove=0
-projhits=8
-projmisstime=1
+projremove=1
+projhits=1
 projremovetime=1
 projpriority=1
 projedgebound=1000
