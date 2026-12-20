@@ -5774,7 +5774,7 @@ var(40)=504040
 [state ]
 type=varset
 trigger1=1
-var(41)=-32768
+var(41)=-5
 
 [state ]
 type=varset
@@ -5784,12 +5784,12 @@ var(42)=(parent,sysvar(2))
 [state ]
 type=varset
 trigger1=1
-fvar(2)=3.2
+fvar(2)=6.6
 
 [state ]
 type=varset
 trigger1=1
-fvar(3)=2.4
+fvar(3)=5.2
 
 [state ]
 type=selfstate
