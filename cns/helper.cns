@@ -3784,7 +3784,8 @@ velset=0,0
 
 [state ]
 type=helper
-trigger1=!sysvar(2)
+trigger1=sysvar(2)<sysvar(3)
+trigger1=(root,numhelper(504040))=0
 name="gravity_sphere_blue_background"
 id=504040
 stateno=504040
@@ -5743,72 +5744,52 @@ var(5)=var(1)
 [state ]
 type=varset
 trigger1=1
-var(6)=256
+var(9)=172
 
 [state ]
 type=varset
 trigger1=1
-var(7)=256
+var(10)=149
 
 [state ]
 type=varset
 trigger1=1
-var(8)=256
-
-[state ]
-type=varset
-trigger1=1
-var(9)=84
-
-[state ]
-type=varset
-trigger1=1
-var(10)=107
-
-[state ]
-type=varset
-trigger1=1
-var(11)=149
-
-[state ]
-type=varset
-trigger1=1
-var(12)=256
-
-[state ]
-type=varset
-trigger1=1
-var(13)=256
-
-[state ]
-type=varset
-trigger1=1
-var(14)=256
-
-[state ]
-type=varset
-trigger1=1
-var(24)=256
-
-[state ]
-type=varset
-trigger1=1
-var(25)=210
-
-[state ]
-type=varset
-trigger1=1
-var(26)=256
-
-[state ]
-type=varset
-trigger1=1
-var(28)=1
+var(11)=107
 
 [state ]
 type=varset
 trigger1=1
 var(29)=parent,id
+
+[state ]
+type=varset
+trigger1=1
+var(39)=505000
+
+[state ]
+type=varset
+trigger1=1
+var(40)=504040
+
+[state ]
+type=varset
+trigger1=1
+var(41)=-32768
+
+[state ]
+type=varset
+trigger1=1
+var(42)=(parent,sysvar(2))
+
+[state ]
+type=varset
+trigger1=1
+fvar(2)=3.2
+
+[state ]
+type=varset
+trigger1=1
+fvar(3)=2.4
 
 [state ]
 type=selfstate
@@ -5944,7 +5925,7 @@ sysvar(0)=16
 [state ]
 type=varset
 trigger1=1
-sysvar(2)=0
+sysvar(2)=var(42)
 
 [state ]
 type=varset
@@ -6011,6 +5992,7 @@ var(38)=var(5)-1
 
 [state ]
 type=bgpalfx
+triggerall=!var(39)
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
 trigger1=var(38)<var(2)
@@ -6022,6 +6004,7 @@ invertall=var(27)
 
 [state ]
 type=bgpalfx
+triggerall=!var(39)
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
 trigger1=var(38)>=var(2)
@@ -6034,6 +6017,7 @@ invertall=var(27)
 
 [state ]
 type=bgpalfx
+triggerall=!var(39)
 triggerall=(sysvar(1)&2)=0
 triggerall=!var(30)
 trigger1=var(38)>=var(2)+var(3)
@@ -6043,6 +6027,66 @@ mul=var(9)+(var(12)-var(9))*(var(38)-var(2)-var(3)+1)/var(4),var(10)+(var(13)-va
 add=var(18)+(var(21)-var(18))*(var(38)-var(2)-var(3)+1)/var(4),var(19)+(var(22)-var(19))*(var(38)-var(2)-var(3)+1)/var(4),var(20)+(var(23)-var(20))*(var(38)-var(2)-var(3)+1)/var(4)
 color=var(25)+(var(26)-var(25))*(var(38)-var(2)-var(3)+1)/var(4)
 invertall=var(27)
+
+;; 暗転の区間に合わせて減算量を変える。
+
+[state ]
+type=varset
+triggerall=var(39)
+trigger1=var(38)<var(2)
+fvar(1)=var(38)*1.0/var(2)
+
+[state ]
+type=varset
+triggerall=var(39)
+trigger1=var(38)>=var(2)
+trigger1=var(38)<var(2)+var(3)
+fvar(1)=1
+
+[state ]
+type=varset
+triggerall=var(39)
+trigger1=var(38)>=var(2)+var(3)
+trigger1=var(38)<var(5)
+fvar(1)=(var(5)-1-var(38))*1.0/var(4)
+
+[state ]
+type=palfx
+trigger1=var(39)
+time=1
+mul=floor(var(9)*fvar(1)),floor(var(10)*fvar(1)),floor(var(11)*fvar(1))
+add=0,0,0
+color=256
+
+[state ]
+type=explod
+triggerall=var(39)
+triggerall=(sysvar(1)&2)=0
+triggerall=roundstate=2
+triggerall=!var(30)
+trigger1=!numexplod(var(40))
+anim=var(39)
+id=var(40)
+postype=left
+pos=160,120
+facing=1
+bindtime=var(1)-sysvar(2)
+removetime=var(1)-sysvar(2)
+scale=fvar(2),fvar(3)
+sprpriority=var(41)
+ownpal=0
+trans=sub
+supermovetime=99990000000
+pausemovetime=99990000000
+
+[state ]
+type=removeexplod
+triggerall=var(39)
+triggerall=numexplod(var(40))>0
+trigger1=(sysvar(1)&2)!=0
+trigger2=roundstate!=2
+trigger3=var(30)>0
+id=var(40)
 
 [state ]
 type=posadd
