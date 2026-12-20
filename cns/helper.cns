@@ -8279,6 +8279,55 @@ type=varset
 trigger1=1
 var(48)=3
 
+;; 根元の底辺を覆う範囲、手前への速度、短い寿命と描画順
+
+[state ]
+type=varset
+trigger1=1
+var(51)=48
+
+[state ]
+type=varset
+trigger1=1
+var(52)=7
+
+[state ]
+type=varset
+trigger1=1
+var(53)=2
+
+[state ]
+type=varset
+trigger1=1
+var(54)=3
+
+[state ]
+type=varset
+trigger1=1
+var(55)=6
+
+[state ]
+type=varset
+trigger1=1
+var(56)=5
+
+;; 底辺を覆う粒のほかに、発動ごとに偏る飛散の塊を作る
+
+[state ]
+type=varset
+trigger1=1
+var(57)=ifelse(random<500,-1,1)
+
+[state ]
+type=varset
+trigger1=1
+var(58)=12
+
+[state ]
+type=varset
+trigger1=1
+var(59)=75
+
 [state ]
 type=varset
 trigger1=1
@@ -8470,17 +8519,17 @@ var(27)=0
 [state ]
 type=varset
 trigger1=1
-var(28)=12
+var(28)=44
 
 [state ]
 type=varset
 trigger1=1
-var(29)=12
+var(29)=26
 
 [state ]
 type=varset
 trigger1=1
-var(30)=36
+var(30)=14
 
 [state ]
 type=varset
@@ -8847,25 +8896,75 @@ trans=add
 pausemovetime=99990000000
 supermovetime=99990000000
 
-;; 根元の各粒で上向き初速、頂点時刻、横方向の減速率を別々に抽選する
+;; 初動は底辺を横断する粒と、片側に偏って弾ける粒を重ねる
 
 [state ]
 type=varset
+triggerall=fvar(29)>0
+trigger1=var(39)<var(38)
+fvar(38)=random/999.0
+
+[state ]
+type=varset
+triggerall=fvar(29)>0
+trigger1=var(39)<var(38)
+trigger1=var(39)<var(58)
+fvar(28)=var(51)*((var(39)+fvar(34)/2+0.5)/ifelse(var(38)<var(58),var(38),var(58))-0.5)
+
+[state ]
+type=varset
+triggerall=fvar(29)>0
+trigger1=var(39)<var(38)
+trigger1=var(39)>=var(58)
+fvar(28)=var(51)*(var(57)*ifelse(random<var(59)*10,1,-1)/4.0+fvar(34)/6)
+
+[state ]
+type=varset
+triggerall=fvar(29)>0
+trigger1=var(39)<var(38)
+fvar(39)=fvar(10)+(fvar(11)-fvar(10))*(fvar(36)+fvar(38))/2
+
+[state ]
+type=explod
+triggerall=fvar(29)>0
+trigger1=var(39)<var(38)
+anim=var(8)
+id=var(15)
+postype=p1
+pos=floor(fvar(28)),floor(fvar(16)+var(53)+var(52)*(2*fvar(38)-1))
+bindtime=1
+vel=ifelse(fvar(28)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35)*fvar(35)+var(54)*fvar(38)),var(54)*fvar(38)-fvar(14)
+scale=fvar(39),fvar(39)
+removetime=var(55)-floor(fvar(35)*(var(55)-var(19)))
+sprpriority=var(56)
+ownpal=1
+trans=add
+pausemovetime=99990000000
+supermovetime=99990000000
+
+;; 初動後は根元の各粒で上向き初速、頂点時刻、横方向の減速率を別々に抽選する
+
+[state ]
+type=varset
+triggerall=fvar(29)<=0
 trigger1=var(39)<var(38)
 fvar(38)=fvar(14)+(fvar(15)-fvar(14))*random/999.0
 
 [state ]
 type=varset
+triggerall=fvar(29)<=0
 trigger1=var(39)<var(38)
 fvar(39)=var(3)*(fvar(17)+(fvar(18)-fvar(17))*random/999.0)
 
 [state ]
 type=varset
+triggerall=fvar(29)<=0
 trigger1=var(39)<var(38)
 fvar(28)=ifelse(fvar(34)<0,-1,1)*(fvar(12)+(fvar(13)-fvar(12))*fvar(35))
 
 [state ]
 type=explod
+triggerall=fvar(29)<=0
 trigger1=var(39)<var(38)
 anim=var(8)
 id=var(15)
