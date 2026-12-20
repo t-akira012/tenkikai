@@ -301,7 +301,7 @@ anim=99004
 
 [state ]
 type=changestate
-trigger1=(root,stateno=1000)||(root,stateno=1100)
+trigger1=(root,stateno=1000)||(root,stateno=1100)||(root,stateno=1400)
 trigger1=root,time=1
 trigger1=(var(0)&1)=0
 value=99004014
@@ -8405,7 +8405,7 @@ type=changestate
 trigger1=1
 value=599120
 
-;; 初回と同時に追加発出を予約
+;; 手先で鬼火を同時に発出
 
 [statedef 511003]
 type=a
@@ -8418,27 +8418,7 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(0)=4
-
-[state ]
-type=varset
-trigger1=1
-var(1)=20
-
-[state ]
-type=varset
-trigger1=1
-var(2)=40
-
-[state ]
-type=varset
-trigger1=1
-var(3)=var(1)+floor(random*(var(2)-var(1)+1)/1000.0)
-
-[state ]
-type=varset
-trigger1=1
-var(4)=-55
+var(0)=6
 
 [state ]
 type=varset
@@ -8458,7 +8438,7 @@ sysvar(2)=0
 [state ]
 type=varset
 trigger1=1
-sysvar(3)=var(0)*var(2)
+sysvar(3)=0
 
 [state ]
 type=varset
@@ -8470,7 +8450,7 @@ type=changestate
 trigger1=1
 value=599000
 
-;; 光柱の追加発出用光弾
+;; 鬼火の浮遊と着地点を設定
 
 [statedef 511004]
 type=a
@@ -8483,7 +8463,17 @@ velset=0,0
 [state ]
 type=varset
 trigger1=1
-var(0)=40+floor(random*16/1000.0)
+var(8)=30+floor(random*19/1000.0)
+
+[state ]
+type=varset
+trigger1=1
+var(9)=10+floor(random*7/1000.0)
+
+[state ]
+type=varset
+trigger1=1
+var(0)=var(8)+var(9)
 
 [state ]
 type=varset
@@ -8557,6 +8547,21 @@ fvar(2)=var(7)*facing*ifelse(fvar(3)>=var(3),var(3)+(fvar(3)-var(3))*random/999.
 type=varset
 trigger1=1
 fvar(5)=ifelse(pos y<0,pos y,0)
+
+[state ]
+type=varset
+trigger1=1
+fvar(6)=-fvar(5)*(0.06+0.04*random/999.0)
+
+[state ]
+type=varset
+trigger1=1
+fvar(7)=random*2*pi/1000.0
+
+[state ]
+type=varset
+trigger1=1
+fvar(8)=0.70
 
 [state ]
 type=varset
@@ -9767,19 +9772,11 @@ trigger1=1
 flag=invisible
 flag2=noshadow
 
-;; 追加弾はその時点の本体位置から発出
-
-[state ]
-type=posset
-trigger1=sysvar(2)=var(3)
-x=root,pos x
-y=(root,pos y)+var(4)
-
 [state ]
 type=helper
 trigger1=roundstate=2
-trigger1=sysvar(2)=var(3)
-name="light_pillar_falling_ball"
+trigger1=var(0)>0
+name="light_pillar_wisp"
 id=511004
 stateno=511004
 helpertype=normal
@@ -9795,7 +9792,7 @@ supermovetime=99990000000
 
 [state ]
 type=varadd
-trigger1=sysvar(2)=var(3)
+trigger1=var(0)>0
 var(0)=-1
 
 [state ]
@@ -9804,10 +9801,11 @@ trigger1=!var(0)
 sysvar(1)=sysvar(1)|2
 
 [state ]
-type=varadd
+type=selfstate
+trigger1=roundstate=2
 trigger1=var(0)>0
-trigger1=sysvar(2)=var(3)
-var(3)=var(1)+floor(random*(var(2)-var(1)+1)/1000.0)
+value=stateno
+persistent=256
 
 [state ]
 type=changestate
@@ -9864,7 +9862,7 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
-;; 横に流れながら、同じ時間をかけて床へ降りる
+;; 浮遊中は軌道を揺らし、最後に床へ降ろす
 
 [state ]
 type=varset
@@ -9872,10 +9870,30 @@ trigger1=1
 fvar(4)=(sysvar(2)+1)*1.0/var(0)
 
 [state ]
+type=varset
+trigger1=sysvar(2)<var(8)
+fvar(3)=(sysvar(2)+1)*1.0/var(8)
+
+[state ]
+type=varset
+trigger1=sysvar(2)<var(8)
+fvar(9)=fvar(5)*(1-(1-fvar(8))*fvar(3)*fvar(3)*(3-2*fvar(3)))+fvar(6)*sin(2*pi*fvar(3)+fvar(7))*sin(pi*fvar(3))*sin(pi*fvar(3))
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(8)
+fvar(3)=(sysvar(2)+1-var(8))*1.0/var(9)
+
+[state ]
+type=varset
+trigger1=sysvar(2)>=var(8)
+fvar(9)=fvar(5)*fvar(8)*(1-fvar(3)*fvar(3))
+
+[state ]
 type=posset
 trigger1=1
-x=fvar(1)+fvar(2)*fvar(4)
-y=fvar(5)*(1-fvar(4)*(0.6+0.4*fvar(4)))
+x=fvar(1)+fvar(2)*fvar(4)*fvar(4)*(3-2*fvar(4))
+y=fvar(9)
 
 [state ]
 type=helper

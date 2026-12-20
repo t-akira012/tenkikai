@@ -2092,38 +2092,21 @@ value=1303
 
 [statedef 1400]
 type=a
-movetype=I
+movetype=A
 physics=N
 ctrl=0
-anim=0
+anim=1100
+velset=0,0
 
 [state ]
 type=helper
-trigger1=!time
+trigger1=time=3
 persistent=0
-name="light_pillar"
-id=511000
-stateno=511000
-helpertype=normal
-pos=80,0
-postype=p1
-facing=1
-keyctrl=0
-ownpal=1
-size.xscale=1
-size.yscale=1
-pausemovetime=99990000000
-supermovetime=99990000000
-
-[state ]
-type=helper
-trigger1=!time
-persistent=0
-name="light_pillar_followups"
+name="light_pillar_wisp_emitter"
 id=511003
 stateno=511003
 helpertype=normal
-pos=0,0
+pos=25,-70
 postype=p1
 facing=1
 keyctrl=0
@@ -2133,6 +2116,6 @@ supermovetime=99990000000
 
 [state ]
 type=changestate
-trigger1=time>=1
+trigger1=time>=12
 value=0
 ctrl=1
