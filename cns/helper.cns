@@ -8743,6 +8743,11 @@ var(18)=192
 [state ]
 type=varset
 trigger1=1
+var(19)=1
+
+[state ]
+type=varset
+trigger1=1
 fvar(17)=0.25
 
 [state ]
@@ -10272,7 +10277,7 @@ trigger1=sysvar(2)=var(10)
 time=var(0)
 length=var(13)
 timegap=var(14)
-framegap=var(14)
+framegap=var(19)
 trans=add
 palcolor=var(15)
 palinvertall=0
