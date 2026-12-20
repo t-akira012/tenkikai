@@ -8596,12 +8596,12 @@ var(3)=var(0)
 [state ]
 type=varset
 trigger1=1
-var(4)=15
+var(4)=45
 
 [state ]
 type=varset
 trigger1=1
-var(5)=9
+var(5)=27
 
 [state ]
 type=varset
