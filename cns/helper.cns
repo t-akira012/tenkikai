@@ -5878,6 +5878,21 @@ trigger1=1
 var(31)=var(2)
 
 [state ]
+type=varset
+trigger1=1
+var(33)=30000
+
+[state ]
+type=varset
+trigger1=1
+var(34)=487
+
+[state ]
+type=varset
+trigger1=1
+fvar(0)=320.0/1614
+
+[state ]
 type=selfstate
 trigger1=1
 value=504990
@@ -6021,6 +6036,25 @@ type=trans
 trigger1=var(31)>0
 trans=addalpha
 alpha=var(32),256-var(32)
+
+;; 白が完全に覆った時点で、アイキャッチの下端を画面下端に揃える。
+
+[state ]
+type=explod
+triggerall=(sysvar(1)&2)=0
+triggerall=var(33)>0
+trigger1=sysvar(2)=var(31)/2
+anim=var(33)
+id=var(33)
+postype=left
+pos=160,240-floor(var(34)*fvar(0)+0.5)
+facing=1
+bindtime=var(1)-sysvar(2)
+removetime=var(1)-sysvar(2)
+supermovetime=var(1)-sysvar(2)
+scale=fvar(0),fvar(0)
+sprpriority=32766
+ownpal=1
 
 [state ]
 type=playerpush
