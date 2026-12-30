@@ -47,12 +47,12 @@ trigger1=!ishelper
 var(41)=1
 ignorehitpause=1
 
-;; ダメージ減衰率（最大25、1段階4%）
+;; ダメージ減衰率（最大100、1段階1%）
 
 [state ]
 type=varset
 trigger1=ishelper(99004)
-var(12)=var(12)|(128*4)
+var(12)=var(12)|(128*(50&127))
 ignorehitpause=1
 
 ;; 無敵時間（最大127tick）
@@ -60,7 +60,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=ishelper(99004)
-var(12)=var(12)|(4096*30)
+var(12)=var(12)|(16384*(10&127))
 ignorehitpause=1
 
 ;; 極大Damage閾値（最大32、1段階100Damage）
@@ -68,7 +68,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=ishelper(99004)
-var(12)=var(12)|(1048576*30)
+var(12)=var(12)|(2097152*(30&63))
 ignorehitpause=1
 
 ;; ----------------------------------------------------------------------------
