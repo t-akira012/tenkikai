@@ -1088,7 +1088,6 @@ value=5210
 [state ]
 type=changestate
 trigger1=Vel Y>0
-;trigger1=Pos Y>=ifelse((anim=[5051,5059])||(anim=[5061,5069]), 0, 25)
 value=5100
 
 ;-------------------------------------------------
@@ -1338,7 +1337,6 @@ y=.4
 
 [state ]
 trigger1=Vel Y>0
-;trigger1=Pos Y>=12
 type=changestate
 value=5110
 

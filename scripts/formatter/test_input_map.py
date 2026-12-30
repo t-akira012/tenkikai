@@ -63,6 +63,7 @@ class InputMapTest(unittest.TestCase):
         for _, name, _, mask in INPUTS:
             conversion = (
                 "type=varset\n"
+                "triggerall=roundstate=2\n"
                 f"trigger1=(var(2)&{AUTOMATION_MASK})=0\n"
                 f'trigger1=command="{name}"\n'
                 f"var(2)=var(2)|{mask}"

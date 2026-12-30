@@ -282,56 +282,289 @@ trigger1=(var(2)&-2147483648)=0
 trigger1=command="light_pillar"
 var(2)=var(2)|524288
 
-;; しらさぎ
-[state ]
-type=null
-triggerall=!ishelper
-triggerall=roundstate=2
-triggerall=(var(2)&-2147483648)&&!ctrl
-trigger1=var(40):=stateno
-ignorehitpause=1
+;; オートメーションの直前行動
 
 [state ]
-type=null
-triggerall=!ishelper
-triggerall=roundstate=2&&ctrl
-triggerall=(var(2)&-2147483648)
-triggerall=(1||var(2):=-2147483648)
-trigger1=random%20=0&&var(40)!=100
-trigger1=0&&var(2):=(var(2)|512)
-trigger2=random%20=0&&var(40)!=300
-trigger2=0&&var(2):=(var(2)|2048)
-trigger3=random%20=0&&var(40)!=110
-trigger3=0&&var(2):=(var(2)|4096)
-trigger4=random%10=0&&var(40)!=111
-trigger4=0&&var(2):=(var(2)|8192)
-trigger5=random%20=0&&var(40)!=[1200,1299]
-trigger5=0&&var(2):=(var(2)|16384)
-trigger6=random%20=0&&var(40)!=[1000,1099]
-trigger6=0&&var(2):=(var(2)|32768)
-trigger7=random%20=0&&var(40)!=[1100,1199]
-trigger7=0&&var(2):=(var(2)|65536)
-trigger8=random%20=0&&var(40)!=1306
-trigger8=0&&var(2):=(var(2)|262144)
-trigger9=power>=1000
-trigger9=random%20=0&&var(40)!=[3000,3099]
-trigger9=0&&var(2):=(var(2)|1048576)
-trigger10=random%20=0&&var(40)!=4003
-trigger10=0&&var(2):=(var(2)|64)
-trigger11=random%20=0&&var(40)!=1400
-trigger11=0&&var(2):=(var(2)|524288)
-[state ]
-type=null
+type=varset
 triggerall=!ishelper
 triggerall=roundstate=2
-triggerall=(var(2)&-2147483648)&&var(40)=[1200,1201]
-trigger1=random%4=0
-trigger1=0&&var(2):=(var(2)|2)
-trigger2=random%4=0
-trigger2=0&&var(2):=(var(2)|4)
-trigger3=random%4=0
-trigger3=0&&var(2):=(var(2)|8)
-ignorehitpause=1
+triggerall=(var(2)&-2147483648)!=0
+trigger1=stateno=100||stateno=105||stateno=[110,111]||stateno=300||stateno=1000||stateno=1100||stateno=1200||stateno=1306||stateno=1400||stateno=3000||stateno=4003
+var(40)=stateno
+
+;; オートメーションの通常行動と技入力
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=100
+triggerall=!numhelper(509000)||(helper(509000),var(7))=0
+trigger1=random%20=0
+var(2)=var(2)|513
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=105
+triggerall=!numhelper(509000)||(helper(509000),var(7))=0
+triggerall=(var(2)&512)=0
+trigger1=random%20=0
+var(2)=var(2)|514
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=300
+trigger1=random%20=0
+var(2)=var(2)|2048
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=110
+trigger1=random%20=0
+var(2)=var(2)|4096
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=111
+trigger1=random%10=0
+var(2)=var(2)|8192
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=1200
+trigger1=random%20=0
+var(2)=var(2)|16384
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=1000
+trigger1=random%20=0
+var(2)=var(2)|32768
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=1100
+trigger1=random%20=0
+var(2)=var(2)|65536
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=1306
+trigger1=random%20=0
+var(2)=var(2)|262144
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=3000
+triggerall=power>=1000
+trigger1=random%20=0
+var(2)=var(2)|1048576
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=4003
+triggerall=!numhelper(511003)||(helper(511003),var(6))=0
+trigger1=random%20=0
+var(2)=var(2)|64
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=var(40)!=1400
+trigger1=random%20=0
+var(2)=var(2)|524288
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+triggerall=(var(2)&512)=0
+triggerall=pos y<0
+trigger1=random%20=0
+var(2)=var(2)|ifelse(random%2=0,1,2)
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=alive
+triggerall=stateno=0||stateno=20||stateno=[60,61]
+trigger1=random%20=0
+var(2)=var(2)|ifelse(random%2=0,4,8)
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=stateno=5050
+triggerall=alive
+triggerall=canrecover
+triggerall=vel y>-1
+trigger1=random%20=0
+var(2)=var(2)|2048
+
+;; 画面横断突進の方向入力
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+trigger1=stateno!=1203
+var(43)=-1
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=stateno=1203
+triggerall=time=[1,29]
+triggerall=var(17)=1
+trigger1=var(43)<0
+var(43)=random%4
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=stateno=1203
+triggerall=time=[1,29]
+triggerall=var(17)=1
+triggerall=var(15)=0
+trigger1=var(43)>0
+var(2)=var(2)|ifelse(var(43)=1,1,ifelse(var(43)=2,4,2))
+
+;; 画面横断突進中の操舵
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=stateno=1201
+trigger1=random%20=0
+var(2)=var(2)|ifelse(random%2=0,4,8)
+
+;; 異形回避の出現領域
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=stateno=300
+triggerall=var(7)=1
+triggerall=var(6)=0
+trigger1=time>1
+var(2)=var(2)|ceil(16*(2**(random%6)))
+
+;; 両手光弾の分岐
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=numhelper(509000)>0
+triggerall=(helper(509000),var(7))=1
+trigger1=(helper(509000),sysvar(2))=2
+var(42)=random%3
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=numhelper(509000)>0
+triggerall=(helper(509000),var(7))=1
+trigger1=(helper(509000),sysvar(2))=2
+var(2)=var(2)|ifelse(var(42)=0,128,ifelse(var(42)=1,256,512))
+
+;; 光柱の旋回半径
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=numhelper(511003)>0
+triggerall=(helper(511003),var(6))=1
+trigger1=(helper(511003),sysvar(2))=2
+var(42)=random%3
+
+[state ]
+type=varset
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=(var(2)&-2147483648)!=0
+triggerall=numhelper(511003)>0
+triggerall=(helper(511003),var(6))=1
+trigger1=(helper(511003),sysvar(2))=2
+var(2)=var(2)|ifelse(var(42)=0,16,ifelse(var(42)=1,32,64))
 
 ;; 入力ビットによる状態遷移
 

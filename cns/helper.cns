@@ -7289,33 +7289,37 @@ physics=N
 ctrl=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=var(18)=2
 trigger1=!var(19)
 trigger1=var(50)>=0
 trigger1=(sysvar(2)+var(17))>=var(50)+var(51)
 value=3,5
-[State ]
-type=PlaySnd
+
+[state ]
+type=playsnd
 trigger1=var(18)=2
 trigger1=!var(19)
 trigger1=var(50)>=0
 trigger1=(sysvar(2)+var(17))>=var(50)+var(51)
 value=3,5
 freqmul=.7
-[State ]
-type=PlaySnd
+
+[state ]
+type=playsnd
 trigger1=var(18)=3&&!sysfvar(3)
 value=3,6
 volume=-150
-[State ]
-type=PlaySnd
+
+[state ]
+type=playsnd
 trigger1=var(18)=3&&!sysfvar(3)
 value=3,6
 freqmul=.7
 volume=-150
-[State ]
+
+[state ]
 type=varset
 trigger1=var(18)=2||var(18)=3
 sysfvar(3)=1
@@ -7627,11 +7631,12 @@ airguard.velocity=-5,-4
 fall=1
 hitonce=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!(ceil(sysfvar(4))%30)
 value=3,4
-[State ]
+
+[state ]
 type=varadd
 trigger1=1
 sysfvar(4)=1.0
@@ -7668,8 +7673,8 @@ ctrl=0
 anim=-1
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=3,3
 
@@ -9533,15 +9538,17 @@ ctrl=0
 anim=301
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!sysfvar(3)
 value=3,16
-[State ]
-type=PlaySnd
+
+[state ]
+type=playsnd
 trigger1=!sysfvar(3)
 value=3,17
-[State ]
+
+[state ]
 type=varset
 trigger1=1
 sysfvar(3)=1
@@ -10992,12 +10999,13 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=sysvar(2)=var(10)+var(5)
 value=3,15
 volume=-200
-[State ]
+
+[state ]
 type=varset
 trigger1=1
 sysfvar(3)=1
@@ -11086,11 +11094,12 @@ movetype=I
 physics=N
 ctrl=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!sysfvar(2)&&!random%3
 value=3000,1
-[State ]
+
+[state ]
 type=varset
 trigger1=1
 sysfvar(2)=1
@@ -11199,11 +11208,12 @@ movetype=I
 physics=N
 ctrl=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!sysfvar(3)&&!random%3
 value=3000,3
-[State ]
+
+[state ]
 type=varset
 trigger1=1
 sysfvar(3)=1

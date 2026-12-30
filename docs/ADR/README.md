@@ -39,3 +39,5 @@
 - [ADR 037: 検収済み文書と試験実装の分離](037-accepted-documentation-and-trial-implementation.md)
 - [ADR 038: Controller管理の全体非表示フラグ](038-controller-managed-unified-invisibility.md)
 - [ADR 039: 全画面白フラッシュを背景暗転Helper本体で表示する](039-helper-fullscreen-white-flash.md)
+- [ADR 040 – 自動回復の量と間隔を独立して設定する](040-periodic-life-recovery.md)
+- [ADR 041 – 自動操作でもすべての技と派生を選べるようにする](041-automation-move-coverage.md)

@@ -22,8 +22,8 @@ physics=N
 ctrl=0
 anim=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -132,8 +132,8 @@ type=s
 ctrl=0
 anim=100
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -218,8 +218,8 @@ type=s
 ctrl=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,4
 
@@ -331,8 +331,8 @@ type=s
 ctrl=0
 anim=105
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -417,8 +417,8 @@ type=s
 ctrl=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,4
 
@@ -533,8 +533,8 @@ physics=N
 ctrl=0
 anim=20
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,0
 
@@ -646,8 +646,8 @@ physics=N
 ctrl=0
 anim=21
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,0
 
@@ -759,8 +759,8 @@ physics=N
 ctrl=0
 anim=300
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,1
 
@@ -1090,8 +1090,8 @@ ctrl=0
 anim=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=Time=1
 value=2,4
 
@@ -1240,8 +1240,8 @@ trigger1=1
 value=SCA
 time=1
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -1312,8 +1312,8 @@ type=assertspecial
 trigger1=1
 flag=Intro
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,4
 
@@ -1375,12 +1375,13 @@ anim=1100
 velset=0,0
 poweradd=100
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=time=3
 value=3,8
-[State ]
-type=PlaySnd
+
+[state ]
+type=playsnd
 trigger1=time=3
 value=3,9
 
@@ -1417,8 +1418,8 @@ anim=21
 sprpriority=2
 poweradd=100
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=3,0
 
@@ -1583,8 +1584,8 @@ ctrl=0
 anim=1201
 sprpriority=2
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=3,1
 
@@ -1801,8 +1802,8 @@ ctrl=0
 anim=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=Time=1
 value=2,4
 
@@ -2115,8 +2116,8 @@ velset=0,0
 sprpriority=2
 poweradd=100
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=3,11
 
@@ -2163,8 +2164,8 @@ trigger1=time=13
 persistent=0
 value=2
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=time=10
 value=3,12
 
@@ -2342,8 +2343,8 @@ ctrl=0
 anim=0
 velset=0,0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -2370,8 +2371,8 @@ movetype=I
 physics=N
 ctrl=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!Time
 value=2,3
 
@@ -2401,8 +2402,8 @@ anim=1100
 velset=0,0
 poweradd=100
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=time=3
 value=3,14
 
@@ -2436,8 +2437,8 @@ movetype=I
 physics=N
 ctrl=0
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=!time
 value=3000,0
 
@@ -2503,7 +2504,7 @@ anim=-1
 sound=-1
 darken=0
 p2defmul=1
-poweradd=-3000
+poweradd=-1000
 unhittable=0
 
 [state ]
@@ -2543,8 +2544,8 @@ facing=1
 keyctrl=0
 ownpal=1
 
-[State ]
-type=PlaySnd
+[state ]
+type=playsnd
 trigger1=time>=160
 value=3000,4
 
