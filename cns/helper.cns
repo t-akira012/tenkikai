@@ -4276,6 +4276,7 @@ damage=floor(95*(root,fvar(39))+0.5),floor(5*(root,fvar(39))+0.5)
 getpower=0,0
 priority=4,hit
 hitflag=MAF
+hitsound=s3,10
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -7288,6 +7289,37 @@ physics=N
 ctrl=0
 velset=0,0
 
+[State ]
+type=PlaySnd
+trigger1=var(18)=2
+trigger1=!var(19)
+trigger1=var(50)>=0
+trigger1=(sysvar(2)+var(17))>=var(50)+var(51)
+value=3,5
+[State ]
+type=PlaySnd
+trigger1=var(18)=2
+trigger1=!var(19)
+trigger1=var(50)>=0
+trigger1=(sysvar(2)+var(17))>=var(50)+var(51)
+value=3,5
+freqmul=.7
+[State ]
+type=PlaySnd
+trigger1=var(18)=3&&!sysfvar(3)
+value=3,6
+volume=-150
+[State ]
+type=PlaySnd
+trigger1=var(18)=3&&!sysfvar(3)
+value=3,6
+freqmul=.7
+volume=-150
+[State ]
+type=varset
+trigger1=var(18)=2||var(18)=3
+sysfvar(3)=1
+
 [state ]
 type=varset
 trigger1=var(18)=1
@@ -7582,6 +7614,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,7
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -7593,6 +7626,15 @@ air.velocity=-8,-7
 airguard.velocity=-5,-4
 fall=1
 hitonce=0
+
+[State ]
+type=PlaySnd
+trigger1=!(ceil(sysfvar(4))%30)
+value=3,4
+[State ]
+type=varadd
+trigger1=1
+sysfvar(4)=1.0
 
 [state ]
 type=changestate
@@ -7625,6 +7667,11 @@ physics=N
 ctrl=0
 anim=-1
 velset=0,0
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=3,3
 
 [state ]
 type=varset
@@ -8248,6 +8295,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,13
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -9485,6 +9533,19 @@ ctrl=0
 anim=301
 velset=0,0
 
+[State ]
+type=PlaySnd
+trigger1=!sysfvar(3)
+value=3,16
+[State ]
+type=PlaySnd
+trigger1=!sysfvar(3)
+value=3,17
+[State ]
+type=varset
+trigger1=1
+sysfvar(3)=1
+
 [state ]
 type=posset
 trigger1=1
@@ -10714,6 +10775,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,7
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -10930,6 +10992,16 @@ ownpal=1
 pausemovetime=99990000000
 supermovetime=99990000000
 
+[State ]
+type=PlaySnd
+trigger1=sysvar(2)=var(10)+var(5)
+value=3,15
+volume=-200
+[State ]
+type=varset
+trigger1=1
+sysfvar(3)=1
+
 ;; 出現と同時に、円弧と同じ補間で中心へ集まる
 
 [state ]
@@ -11014,6 +11086,15 @@ movetype=I
 physics=N
 ctrl=0
 
+[State ]
+type=PlaySnd
+trigger1=!sysfvar(2)&&!random%3
+value=3000,1
+[State ]
+type=varset
+trigger1=1
+sysfvar(2)=1
+
 [state ]
 type=varset
 trigger1=var(22)>0
@@ -11055,6 +11136,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -11117,6 +11199,15 @@ movetype=I
 physics=N
 ctrl=0
 
+[State ]
+type=PlaySnd
+trigger1=!sysfvar(3)&&!random%3
+value=3000,3
+[State ]
+type=varset
+trigger1=1
+sysfvar(3)=1
+
 ;; 地表浄化専用。光弾と柱は形状だけを切り替え、命中設定を共通化する。
 
 [state ]
@@ -11143,6 +11234,7 @@ damage=floor(95*(root,fvar(39))+0.5),floor(5*(root,fvar(39))+0.5)
 getpower=0,0
 priority=4,hit
 hitflag=MAFD
+hitsound=s3,2
 pausetime=40,40
 sparkxy=-10,-60
 ground.type=low

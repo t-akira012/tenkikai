@@ -8,7 +8,8 @@
 [state ]
 type=varset
 triggerall=!ishelper
-trigger1=0
+triggerall=roundstate=2
+trigger1=1
 trigger2=palno=[6,12]
 var(2)=var(2)|-2147483648
 ignorehitpause=1
@@ -18,7 +19,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=!ishelper
-fvar(39)=180/100.0
+fvar(39)=180/300.0;100.0
 ignorehitpause=1
 
 ;; ----------------------------------------------------------------------------
@@ -45,7 +46,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=ishelper(99004)
-var(12)=var(12)|(128*4)
+var(12)=var(12)|(128*50);128*4
 ignorehitpause=1
 
 ;; 無敵時間（最大127tick）
@@ -53,7 +54,7 @@ ignorehitpause=1
 [state ]
 type=varset
 trigger1=ishelper(99004)
-var(12)=var(12)|(4096*30)
+var(12)=var(12)|(4096*10);4096*30
 ignorehitpause=1
 
 ;; 極大Damage閾値（最大32、1段階100Damage）
@@ -86,23 +87,13 @@ trigger2=numhelper(504050)>0
 var(1)=gametime+120
 ignorehitpause=1
 
-[state ]
-type=assertspecial
-triggerall=!ishelper
-trigger1=stateno=[3000,3001]
-trigger2=numhelper(504050)>0
-trigger3=roundstate=[3,4]
-trigger3=gametime<var(1)
-flag=roundnotover
-ignorehitpause=1
-
 ;; Root試合終了直後Ctrl有効化
 
 [state ]
 type=ctrlset
 trigger1=!ishelper
 trigger1=roundstate=3
-trigger1=stateno!=303
+trigger1=stateno!=[302,303]
 trigger1=stateno!=[3000,3001]
 value=1
 ignorehitpause=1
@@ -388,6 +379,18 @@ triggerall=var(0)>=var(20)
 trigger1=!numexplod(31000)
 fvar(30)=random*2*pi/1000.0
 
+[State ]
+type=PlaySnd
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=movetype=I
+triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(18)>=0
+triggerall=var(0)>=var(18)
+triggerall=var(0)>=var(20)
+trigger1=!numexplod(31000)
+value=0,0+random%7
+
 [state ]
 type=explod
 triggerall=!ishelper
@@ -453,6 +456,18 @@ triggerall=var(0)>=var(19)
 triggerall=var(0)>=var(20)
 trigger1=!numexplod(31001)
 fvar(31)=random*2*pi/1000.0
+
+[State ]
+type=PlaySnd
+triggerall=!ishelper
+triggerall=roundstate=2
+triggerall=movetype=I
+triggerall=(stateno=0)||(stateno=[60,61])
+triggerall=var(19)>=0
+triggerall=var(0)>=var(19)
+triggerall=var(0)>=var(20)
+trigger1=!numexplod(31001)
+value=0,0+random%7
 
 [state ]
 type=explod
@@ -1277,4 +1292,12 @@ palcontrast=88,88,188
 palpostbright=0,0,0
 paladd=0,0,0
 palmul=0.6,0.6,0.8
+ignorehitpause=1
+
+[state ]
+type=nothitby
+triggerall=ishelper(99004)
+trigger1=root,stateno=[3000,3001]
+value=SCA
+time=1
 ignorehitpause=1

@@ -22,6 +22,11 @@ physics=N
 ctrl=0
 anim=0
 
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
+
 [state ]
 type=changestate
 trigger1=time>=3
@@ -127,6 +132,11 @@ type=s
 ctrl=0
 anim=100
 
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
+
 [state ]
 type=varset
 trigger1=1
@@ -207,6 +217,11 @@ value=ifelse(((screenpos x>160)&&(facing=1))||((screenpos x<=160)&&(facing=-1)),
 type=s
 ctrl=0
 velset=0,0
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,4
 
 [state ]
 type=varset
@@ -291,6 +306,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -314,6 +330,11 @@ ctrl=1
 type=s
 ctrl=0
 anim=105
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
 
 [state ]
 type=varset
@@ -395,6 +416,11 @@ value=ifelse(((screenpos x>160)&&(facing=1))||((screenpos x<=160)&&(facing=-1)),
 type=s
 ctrl=0
 velset=0,0
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,4
 
 [state ]
 type=varset
@@ -479,6 +505,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -505,6 +532,11 @@ movetype=I
 physics=N
 ctrl=0
 anim=20
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,0
 
 [state ]
 type=helper
@@ -580,6 +612,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -612,6 +645,11 @@ movetype=I
 physics=N
 ctrl=0
 anim=21
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,0
 
 [state ]
 type=helper
@@ -687,6 +725,7 @@ getpower=0,0
 priority=4,hit
 guardflag=MA
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -719,6 +758,11 @@ movetype=I
 physics=N
 ctrl=0
 anim=300
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,1
 
 ;; 出現領域入力初期化
 
@@ -1040,11 +1084,16 @@ value=302
 
 [statedef 302]
 type=a
-movetype=I
+movetype=a
 physics=N
 ctrl=0
 anim=0
 velset=0,0
+
+[State ]
+type=PlaySnd
+trigger1=Time=1
+value=2,4
 
 [state ]
 type=varset
@@ -1172,7 +1221,7 @@ type=s
 
 [state ]
 type=changestate
-trigger1=Time=0
+trigger1=1
 value=181
 
 ;-------------------------------------------------
@@ -1191,6 +1240,11 @@ trigger1=1
 value=SCA
 time=1
 
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
+
 [state ]
 type=varset
 trigger1=1
@@ -1203,7 +1257,7 @@ var(12)=var(0)+2
 
 [state ]
 type=assertspecial
-trigger1=time<8
+trigger1=time<100
 flag=roundnotover
 
 [state ]
@@ -1258,6 +1312,11 @@ type=assertspecial
 trigger1=1
 flag=Intro
 
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,4
+
 [state ]
 type=varset
 trigger1=1
@@ -1272,7 +1331,6 @@ var(12)=var(0)+2
 type=changestate
 trigger1=time>=16
 value=0
-ctrl=1
 
 ;-------------------------------------------------
 
@@ -1283,6 +1341,7 @@ physics=N
 ctrl=0
 anim=1000
 velset=0,0
+poweradd=100
 
 [state ]
 type=helper
@@ -1314,6 +1373,16 @@ physics=N
 ctrl=0
 anim=1100
 velset=0,0
+poweradd=100
+
+[State ]
+type=PlaySnd
+trigger1=time=3
+value=3,8
+[State ]
+type=PlaySnd
+trigger1=time=3
+value=3,9
 
 [state ]
 type=helper
@@ -1346,6 +1415,12 @@ juggle=6
 ctrl=0
 anim=21
 sprpriority=2
+poweradd=100
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=3,0
 
 ;; 突進パターン選択
 
@@ -1507,6 +1582,11 @@ juggle=6
 ctrl=0
 anim=1201
 sprpriority=2
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=3,1
 
 [state ]
 type=varset
@@ -1693,6 +1773,7 @@ damage=floor(95*1.5*fvar(39)+0.5),floor(5*fvar(39)+0.5)
 getpower=0,0
 priority=4,hit
 hitflag=MAF
+hitsound=s3,2
 pausetime=8,7
 sparkxy=-10,-60
 ground.type=low
@@ -1719,6 +1800,11 @@ physics=N
 ctrl=0
 anim=0
 velset=0,0
+
+[State ]
+type=PlaySnd
+trigger1=Time=1
+value=2,4
 
 [state ]
 type=posadd
@@ -2027,6 +2113,12 @@ ctrl=0
 anim=1000
 velset=0,0
 sprpriority=2
+poweradd=100
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=3,11
 
 [state ]
 type=posadd
@@ -2070,6 +2162,11 @@ type=sprpriority
 trigger1=time=13
 persistent=0
 value=2
+
+[State ]
+type=PlaySnd
+trigger1=time=10
+value=3,12
 
 [state ]
 type=helper
@@ -2245,6 +2342,11 @@ ctrl=0
 anim=0
 velset=0,0
 
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
+
 [state ]
 type=varset
 trigger1=1
@@ -2267,6 +2369,11 @@ type=a
 movetype=I
 physics=N
 ctrl=0
+
+[State ]
+type=PlaySnd
+trigger1=!Time
+value=2,3
 
 [state ]
 type=varset
@@ -2292,6 +2399,12 @@ physics=N
 ctrl=0
 anim=1100
 velset=0,0
+poweradd=100
+
+[State ]
+type=PlaySnd
+trigger1=time=3
+value=3,14
 
 [state ]
 type=helper
@@ -2322,6 +2435,11 @@ type=a
 movetype=I
 physics=N
 ctrl=0
+
+[State ]
+type=PlaySnd
+trigger1=!time
+value=3000,0
 
 ;; 白フラッシュ、暗転、アイキャッチを一つの経過tickで同期する。
 
@@ -2425,11 +2543,10 @@ facing=1
 keyctrl=0
 ownpal=1
 
-[state ]
-type=changestate
-trigger1=roundstate!=[2,3]
-value=0
-ctrl=1
+[State ]
+type=PlaySnd
+trigger1=time>=160
+value=3000,4
 
 [state ]
 type=changestate
